@@ -19,11 +19,14 @@
 // manifest.json, service-worker.js's CACHE_NAME) on every release, and add
 // a matching entry to CHANGELOG. Keep entries short — 2-4 real bullet
 // points people would actually notice, not an engineering changelog.
-const APP_VERSION = '5.4.7';
+const APP_VERSION = '5.4.8';
 // Increment this revision whenever a meaningful release note is added.
-const RELEASE_NOTES_REVISION = '5.4.7-update-detection-fix';
+const RELEASE_NOTES_REVISION = '5.4.8-manual-update-check-fix';
 
 const CHANGELOG = {
+    '5.4.8': [
+        'اصلاح بررسی دستی بروزرسانی؛ اکنون برنامه تا پایان نصب سرویس‌ورکر جدید منتظر می‌ماند و وضعیت را زودهنگام بروز اعلام نمی‌کند'
+    ],
     '5.4.7': [
         'بهبود تشخیص و دریافت خودکار نسخه‌های جدید، همراه با نمایش مطمئن‌تر اعلان بروزرسانی'
     ],
@@ -2292,16 +2295,43 @@ function setupSettingsEventListeners() {
             this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال بررسی...';
             try {
                 const reg = await navigator.serviceWorker.getRegistration();
-                if (reg) {
-                    await reg.update();
-                    if (reg.waiting) {
+                if (!reg) throw new Error('Service worker registration not found');
+
+                // updatefound can begin installing asynchronously after update()
+                // resolves. Never report "up to date" until that install finishes.
+                await reg.update();
+
+                if (reg.waiting) {
+                    _pendingWorker = reg.waiting;
+                    showUpdateBanner();
+                } else if (reg.installing) {
+                    const installing = reg.installing;
+                    showToast('در حال دریافت بروزرسانی', 'لطفاً تا پایان دریافت نسخه جدید صبر کنید', 'info');
+                    await new Promise((resolve, reject) => {
+                        const timeout = setTimeout(() => reject(new Error('Update installation timed out')), 45000);
+                        const onState = () => {
+                            if (installing.state === 'installed' || installing.state === 'redundant') {
+                                clearTimeout(timeout);
+                                installing.removeEventListener('statechange', onState);
+                                resolve();
+                            }
+                        };
+                        installing.addEventListener('statechange', onState);
+                        onState();
+                    });
+                    const waiting = reg.waiting;
+                    if (waiting) {
+                        _pendingWorker = waiting;
                         showUpdateBanner();
                     } else {
-                        showToast('بروز است', 'شما آخرین نسخه FoxiMed را دارید', 'success');
+                        showToast('بررسی کامل شد', 'نسخه جدیدی برای نصب پیدا نشد', 'success');
                     }
+                } else {
+                    showToast('بروز است', 'نسخه نصب‌شده با آخرین نسخه منتشرشده هماهنگ است', 'success');
                 }
             } catch(e) {
-                showToast('خطا', 'بررسی به‌روزرسانی ممکن نشد', 'error');
+                console.error('[SW] manual update check failed:', e);
+                showToast('بررسی ناموفق', 'دریافت وضعیت بروزرسانی کامل نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.', 'error');
             }
             setTimeout(() => { this.disabled = false; this.innerHTML = origHTML; }, 1500);
         });
