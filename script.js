@@ -419,7 +419,8 @@ const AppState = {
         fox:     { light: 'linear-gradient(145deg, #f97316 0%, #dc2626 100%)', dark: 'linear-gradient(145deg, #2d1a11 0%, #1f0f0a 100%)' },
         ocean:   { light: 'linear-gradient(145deg, #0ea5e9 0%, #0d9488 100%)', dark: 'linear-gradient(145deg, #0c4a6e 0%, #0f3a3a 100%)' },
         rose:    { light: 'linear-gradient(145deg, #f43f5e 0%, #ec4899 100%)', dark: 'linear-gradient(145deg, #2d1321 0%, #1f0f18 100%)' },
-        forest:  { light: 'linear-gradient(145deg, #22c55e 0%, #14b8a6 100%)', dark: 'linear-gradient(145deg, #14532d 0%, #115e59 100%)' }
+        forest:  { light: 'linear-gradient(145deg, #22c55e 0%, #14b8a6 100%)', dark: 'linear-gradient(145deg, #14532d 0%, #115e59 100%)' },
+        boubou:  { light: 'linear-gradient(145deg, #9d174d 0%, #6b21a8 100%)', dark: 'linear-gradient(145deg, #190d2b 0%, #321044 100%)' }
     };
 
     const fallbackLight = 'linear-gradient(145deg, #667eea 0%, #764ba2 100%)';
@@ -3818,6 +3819,22 @@ const THEMES = {
             '--gradient-primary': 'linear-gradient(135deg,#e0447e 0%,#7c2d5e 100%)',
             '--secondary':        '#e8c98a',
         }
+    },
+    boubou: {
+        light: {
+            '--primary':          '#a21caf',
+            '--primary-dark':     '#86198f',
+            '--primary-light':    'rgba(192,38,211,0.10)',
+            '--gradient-primary': 'linear-gradient(135deg,#db2777 0%,#7c3aed 100%)',
+            '--secondary':        '#a16207',
+        },
+        dark: {
+            '--primary':          '#e879f9',
+            '--primary-dark':     '#d946ef',
+            '--primary-light':    'rgba(232,121,249,0.16)',
+            '--gradient-primary': 'linear-gradient(135deg,#ec4899 0%,#8b5cf6 100%)',
+            '--secondary':        '#fde047',
+        }
     }
 };
 
@@ -3834,8 +3851,8 @@ function applyTheme(themeName) {
     } else {
         Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
     }
-    const headingColors = {default:'#93c5fd',fox:'#fdba74',ocean:'#7dd3fc',rose:'#fda4af',forest:'#86efac',dreamfire:'#f9a8d4'};
-    const lightHeadings={default:'#4338ca',fox:'#9a3412',ocean:'#075985',rose:'#9f1239',forest:'#166534',dreamfire:'#881337'};
+    const headingColors = {default:'#93c5fd',fox:'#fdba74',ocean:'#7dd3fc',rose:'#fda4af',forest:'#86efac',dreamfire:'#f9a8d4',boubou:'#f5d0fe'};
+    const lightHeadings={default:'#4338ca',fox:'#9a3412',ocean:'#075985',rose:'#9f1239',forest:'#166534',dreamfire:'#881337',boubou:'#86198f'};
     root.style.setProperty('--heading-color',isDark && isHedo ? 'var(--primary)' : isDark ? (headingColors[themeName] || headingColors.default) : (lightHeadings[themeName] || lightHeadings.default));
     const meta = document.getElementById('themeColorMeta');
     if (meta) meta.content = isDark ? '#1f2937' : '#ffffff';
