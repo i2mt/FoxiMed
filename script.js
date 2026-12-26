@@ -3251,7 +3251,7 @@ function showToast(title, message, type = 'info') {
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
     // The first-launch setup overlay uses z-index: 9999; keep feedback above it.
-    if (document.body.classList.contains('fm-setting-up')) toast.style.zIndex = '10001';
+    if (document.body.classList.contains('fm-setting-up')) toast.style.zIndex = '13001';
     toast.innerHTML = `
         <i class="toast-icon ${icons[type]}"></i>
         <div class="toast-content"><div class="toast-title">${title}</div><div class="toast-message">${message}</div></div>
