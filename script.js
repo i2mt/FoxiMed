@@ -19,11 +19,14 @@
 // manifest.json, service-worker.js's CACHE_NAME) on every release, and add
 // a matching entry to CHANGELOG. Keep entries short — 2-4 real bullet
 // points people would actually notice, not an engineering changelog.
-const APP_VERSION = '5.4.14';
+const APP_VERSION = '5.4.15';
 // Increment this revision whenever a meaningful release note is added.
-const RELEASE_NOTES_REVISION = '5.4.14-natural-persian-greetings';
+const RELEASE_NOTES_REVISION = '5.4.15-greeting-typo-fix';
 
 const CHANGELOG = {
+    '5.4.15': [
+        'اصلاح یک اشتباه تایپی در یکی از پیام‌های خوشامدگویی اختصاصی'
+    ],
     '5.4.14': [
         'بازنویسی پیام‌های خوشامدگویی با فارسی روان‌تر و محاوره‌ای‌تر',
         'جداسازی کامل پیام‌های اختصاصی نام‌های هدیه، هدی و هدو از پیام‌های عمومی'
@@ -4489,7 +4492,7 @@ function getGreeting() {
                     "هدو جان، امیدوارم امروز به اندازه‌ی خودت دلنشین باشه.",
                     "سلام هدیه! روباه یه سلام معمولی بلد نیست به تو بگه؛ روزت قشنگ!",
                     "هدی عزیز، امیدوارم امروز کلی بهت خوش بگذره.",
-                    "هدیه جان، لبخندت رو置 نذار؛ به روزت میاد ☀️",
+                    "هدیه جان، لبخندت رو از دست نده؛ به روزت میاد ☀️",
                     "صبح بخیر هدو! امروز هم با همون جذابیت همیشگی اومدی؟",
                     "هدیه خانم، روباه رسماً اعلام می‌کنه امروز هم خوش‌سلیقه‌ترین انتخاب رو برای شروع روز داری؛ اومدی پیش من! 🦊",
                     "هدی جان، امیدوارم روزت به قشنگی چهره‌ات شروع بشه.",
