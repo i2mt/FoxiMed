@@ -57,7 +57,7 @@
   }
   function renderInvitation() {
     const root=$('firstLaunchSetup');
-    root.innerHTML='<div class="fm-setup-shell fm-update-screen"><header class="fm-setup-header"><div class="fm-setup-brand"><img src="icons/fox-mark.png" width="28" height="28" alt=""><bdi dir="ltr">FoxiMed</bdi></div><button type="button" id="setupDismiss">بستن</button></header><div class="fm-setup-content"><div class="fm-setup-welcome-art"><span class="fm-setup-fox" id="setupWelcomeFox" aria-hidden="true"><img src="icons/fox-mark.png" alt=""><span class="fm-setup-fox-base"></span><span class="fm-setup-fox-fill"></span></span></div><h2 id="setupTitle" tabindex="-1">فاکسی‌مد تازه‌تر شده!</h2><p class="fm-setup-description">چند قابلیت تازه داریم؛ حالا می‌تونی با چند انتخاب کوتاه، برنامه رو متناسب با سلیقه و کار روزمره‌ت تنظیم کنی.</p><ul class="fm-update-features"><li>ورود اعداد فارسی و عربی در محاسبه‌گر و ابزارها</li><li>انتخاب رنگ و حالت روشن یا تیره با پیش‌نمایش زنده</li><li>شخصی‌سازی نام، پمپ، حجم معمول و نمایش ساعت</li></ul><p class="fm-setup-note">انتخاب‌های فعلیت از قبل پر شده‌اند؛ تغییرات فقط با زدن «ذخیره و ادامه» ذخیره می‌شن. هر وقت خواستی از تنظیمات ← دربارهٔ برنامه هم می‌تونی برگردی.</p></div><footer class="fm-setup-footer"><p>این دعوت فقط یک بار روی این مرورگر یا برنامه نمایش داده می‌شه.</p><div class="fm-setup-actions"><button type="button" class="fm-setup-primary" id="setupConfigure">تنظیم برنامه</button><button type="button" class="fm-setup-secondary" id="setupLater">فعلاً نه</button></div></footer></div>';
+    root.innerHTML='<div class="fm-setup-shell fm-update-screen"><header class="fm-setup-header"><div class="fm-setup-brand"><img src="icons/fox-mark.png" width="28" height="28" alt=""><bdi dir="ltr">FoxiMed</bdi></div><button type="button" id="setupDismiss">بستن</button></header><div class="fm-setup-content"><div class="fm-setup-welcome-art"><span class="fm-setup-fox" id="setupWelcomeFox" aria-hidden="true"><img src="icons/fox-mark.png" alt=""><span class="fm-setup-fox-base"></span><span class="fm-setup-fox-fill"></span></span></div><h2 id="setupTitle" tabindex="-1">فاکسی‌مد تازه‌تر شده!</h2><p class="fm-setup-description">چند قابلیت تازه داریم؛ حالا می‌تونی با چند انتخاب کوتاه، برنامه رو متناسب با سلیقه و کار روزمره‌ت تنظیم کنی.</p><p class="fm-setup-creator">ساخته‌شده و توسعه‌یافته توسط <bdi dir="auto">محمدمهدی تقوی</bdi></p><ul class="fm-update-features"><li>ورود اعداد فارسی و عربی در محاسبه‌گر و ابزارها</li><li>انتخاب رنگ و حالت روشن یا تیره با پیش‌نمایش زنده</li><li>شخصی‌سازی نام، پمپ، حجم معمول و نمایش ساعت</li></ul><p class="fm-setup-note">انتخاب‌های فعلیت از قبل پر شده‌اند؛ تغییرات فقط با زدن «ذخیره و ادامه» ذخیره می‌شن. هر وقت خواستی از تنظیمات ← دربارهٔ برنامه هم می‌تونی برگردی.</p></div><footer class="fm-setup-footer"><p>این دعوت فقط یک بار روی این مرورگر یا برنامه نمایش داده می‌شه.</p><div class="fm-setup-actions"><button type="button" class="fm-setup-primary" id="setupConfigure">تنظیم برنامه</button><button type="button" class="fm-setup-secondary" id="setupLater">فعلاً نه</button></div></footer></div>';
     watchScroll();viewport();$('setupTitle').focus({preventScroll:true});void animateFox(++openingToken);
   }
   function previewTheme() {
@@ -96,7 +96,7 @@
     foxObserver?.disconnect();
     const root=$('firstLaunchSetup'),available=window.FoxiMedInstall?.available;
     const message=installOutcome==='accepted'?'نصب تأیید شد. حالا فاکسی‌مد رو از آیکون صفحهٔ اصلی باز کن؛ شخصی‌سازی اونجا شروع می‌شه.':installOutcome==='dismissed'?'اشکالی نداره؛ هر وقت خواستی می‌تونی نصب کنی یا در مرورگر ادامه بدی.':installOutcome==='failed'?'پنجرهٔ نصب باز نشد. از مراحل زیر یا منوی مرورگر استفاده کن.':'';
-    root.innerHTML='<div class="fm-setup-shell fm-install-screen"><header class="fm-setup-header"><div class="fm-setup-brand"><img src="icons/fox-mark.png" width="28" height="28" alt=""><bdi dir="ltr">FoxiMed</bdi></div><button type="button" id="setupDismiss" aria-label="رد کردن و ورود به برنامه">بستن</button></header><div class="fm-setup-content"><div class="fm-setup-eyebrow">قبل از شروع</div><h2 id="setupTitle" tabindex="-1">اول نصبش کنیم؟</h2><p class="fm-setup-description">برای تجربهٔ بهتر، فاکسی‌مد رو نصب کن و از آیکونش باز کن؛ تنظیماتت رو همون‌جا انجام می‌دیم.</p><div class="fm-install-brand"><span class="fm-setup-fox fm-install-fox" id="setupInstallFox" aria-hidden="true"><img src="icons/fox-mark.png" alt=""><span class="fm-setup-fox-base"></span><span class="fm-setup-fox-fill"></span></span><span><bdi dir="ltr">FoxiMed</bdi><small>دسترسی سریع، در یک پنجرهٔ مستقل</small></span></div><p id="setupInstallStatus" class="fm-install-callout" role="status"'+(!message?' hidden':'')+'>'+esc(message)+'</p>'+installGuide()+'</div><footer class="fm-setup-footer"><p>نصب اختیاریه؛ در مرورگر هم می‌تونی ادامه بدی.</p><div class="fm-setup-actions">'+(available?'<button type="button" class="fm-setup-primary" id="setupInstall"><i class="fas fa-download" aria-hidden="true"></i> نصب فاکسی‌مد</button>':'')+'<button type="button" class="'+(available?'fm-setup-secondary':'fm-setup-primary')+'" id="setupBrowser">ادامه در مرورگر</button></div></footer></div>';
+    root.innerHTML='<div class="fm-setup-shell fm-install-screen"><header class="fm-setup-header"><div class="fm-setup-brand"><img src="icons/fox-mark.png" width="28" height="28" alt=""><bdi dir="ltr">FoxiMed</bdi></div><button type="button" id="setupDismiss" aria-label="رد کردن و ورود به برنامه">بستن</button></header><div class="fm-setup-content"><div class="fm-setup-eyebrow">قبل از شروع</div><h2 id="setupTitle" tabindex="-1">اول نصبش کنیم؟</h2><p class="fm-setup-description">برای تجربهٔ بهتر، فاکسی‌مد رو نصب کن و از آیکونش باز کن؛ تنظیماتت رو همون‌جا انجام می‌دیم.</p><p class="fm-setup-creator">ساخته‌شده و توسعه‌یافته توسط <bdi dir="auto">محمدمهدی تقوی</bdi></p><div class="fm-install-brand"><span class="fm-setup-fox fm-install-fox" id="setupInstallFox" aria-hidden="true"><img src="icons/fox-mark.png" alt=""><span class="fm-setup-fox-base"></span><span class="fm-setup-fox-fill"></span></span><span><bdi dir="ltr">FoxiMed</bdi><small>دسترسی سریع، در یک پنجرهٔ مستقل</small></span></div><p id="setupInstallStatus" class="fm-install-callout" role="status"'+(!message?' hidden':'')+'>'+esc(message)+'</p>'+installGuide()+'</div><footer class="fm-setup-footer"><p>نصب اختیاریه؛ در مرورگر هم می‌تونی ادامه بدی.</p><div class="fm-setup-actions">'+(available?'<button type="button" class="fm-setup-primary" id="setupInstall"><i class="fas fa-download" aria-hidden="true"></i> نصب فاکسی‌مد</button>':'')+'<button type="button" class="'+(available?'fm-setup-secondary':'fm-setup-primary')+'" id="setupBrowser">ادامه در مرورگر</button></div></footer></div>';
     watchScroll();viewport();$('setupTitle').focus({preventScroll:true});void animateFox(++openingToken,'setupInstallFox');
   }
   function render() {
@@ -152,11 +152,15 @@
     for(const n of document.body.children)if(n!==root&&!['SCRIPT','STYLE','LINK'].includes(n.tagName)&&!n.inert){n.inert=true;locks.add(n)}
     render();
   }
+  function saveSetupName() {
+    const name=String(draft.name||'').trim();
+    const previous=String(localStorage.getItem('userName')||'').trim();
+    if(name!==previous)saveUserNameValue(name);
+  }
   function commit() {
-    const {name,...preferences}=draft;
+    const {...preferences}=draft;
     AppState.settings={...snapshot.settings,...preferences};
     applyThemeMode();saveSettings();loadSettings();updateVolumeOptions();clearResults();
-    if(name.trim())saveUserNameValue(name);
     write(SETUP_KEY,{status:'completed',at:Date.now()});
     localStorage.setItem('onboardingSeen','true');
     if(draft.colorTheme!==snapshot.settings.colorTheme||draft.themeMode!==snapshot.settings.themeMode)markUsed('theme');
@@ -264,14 +268,14 @@
       else if(b.id==='setupBrowser'){localStorage.setItem('pwaRemindAfter',String(Date.now()+7*DAY));step=0;render()}
       else if(b.id==='setupInstall'){b.disabled=true;b.setAttribute('aria-busy','true');b.innerHTML='<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> در حال باز کردن نصب…';window.FoxiMedInstall.request().then(outcome=>{installOutcome=outcome;if(active&&step===-1)renderInstall()})}
       else if(b.id==='setupBack'){step--;render()}
-      else if(b.id==='setupNext'){if(step===2)commit();else if(step===3)close();else{step++;render()}}
+      else if(b.id==='setupNext'){if(step===0){saveSetupName();step=1;render()}else if(step===2)commit();else if(step===3)close();else{step++;render()}}
       else if(b.id==='setupTour')close(true);
       else if(b.dataset.setupTheme){draft.colorTheme=b.dataset.setupTheme;previewTheme()}
       else if(b.dataset.setupMode){draft.themeMode=b.dataset.setupMode;previewTheme()}
     });
     root.addEventListener('keydown',event=>{
       if(event.key==='Escape'){event.preventDefault();close();return}
-      if(event.key==='Enter'&&event.target.id==='setupName'){event.preventDefault();step=1;render();return}
+      if(event.key==='Enter'&&event.target.id==='setupName'){event.preventDefault();saveSetupName();step=1;render();return}
       if(event.key!=='Tab')return;
       const nodes=[...root.querySelectorAll('button,input,select')].filter(n=>!n.disabled&&n.getClientRects().length),index=nodes.indexOf(document.activeElement);
       if(event.shiftKey&&index<=0){event.preventDefault();nodes.at(-1)?.focus()}
