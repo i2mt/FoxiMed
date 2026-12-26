@@ -3845,6 +3845,26 @@ function applyTheme(themeName) {
     const root = document.documentElement;
     const isHedo = palette === THEMES.default;
     document.body.dataset.colorTheme = isHedo ? 'default' : themeName;
+    const neonSurfaces = themeName === 'boubou' ? (isDark ? {
+        '--bg-primary':'#160d20',
+        '--bg-secondary':'#21122e',
+        '--surface':'#271633',
+        '--surface-elevated':'#352044',
+        '--border':'#4a2a57',
+        '--border-light':'#3b2448'
+    } : {
+        '--bg-primary':'#fff8fe',
+        '--bg-secondary':'#fceeff',
+        '--surface':'#ffffff',
+        '--surface-elevated':'#fff7ff',
+        '--border':'#f0d4f5',
+        '--border-light':'#fae8ff'
+    }) : null;
+    const themedSurfaceKeys=['--bg-primary','--bg-secondary','--surface','--surface-elevated','--border','--border-light'];
+    themedSurfaceKeys.forEach(k => {
+        if(neonSurfaces) document.body.style.setProperty(k,neonSurfaces[k]);
+        else document.body.style.removeProperty(k);
+    });
     if (isHedo) {
         // Hedo uses its original CSS palette, including in dark mode.
         Object.keys(vars).forEach(k => root.style.removeProperty(k));
