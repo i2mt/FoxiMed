@@ -19,11 +19,15 @@
 // manifest.json, service-worker.js's CACHE_NAME) on every release, and add
 // a matching entry to CHANGELOG. Keep entries short — 2-4 real bullet
 // points people would actually notice, not an engineering changelog.
-const APP_VERSION = '5.4.5';
+const APP_VERSION = '5.4.6';
 // Increment this revision whenever a meaningful release note is added.
-const RELEASE_NOTES_REVISION = '5.4.5-burns-fluid-polish';
+const RELEASE_NOTES_REVISION = '5.4.6-bou-bou-theme';
 
 const CHANGELOG = {
+    '5.4.6': [
+        'پوستهٔ نئونی «Bou Bou» با رنگ‌های صورتی، بنفش و زرد در حالت روشن و تاریک',
+        'هماهنگی رنگ‌ها در صفحهٔ بارگذاری، سطوح برنامه و انتخاب‌گر تم'
+    ],
     '5.4.5': [
         'چیدمان فشرده و هماهنگ ورودی‌های سوختگی و نمایش روشن مایع باقیمانده',
         'درصد مشترک برای Parkland و ABA و توضیح واضح هنگام خارج بودن از دامنهٔ ABA'
