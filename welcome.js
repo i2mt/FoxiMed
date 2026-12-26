@@ -158,7 +158,7 @@
     if(name!==previous)saveUserNameValue(name);
   }
   function commit() {
-    const {...preferences}=draft;
+    const preferences={...draft};delete preferences.name;
     AppState.settings={...snapshot.settings,...preferences};
     applyThemeMode();saveSettings();loadSettings();updateVolumeOptions();clearResults();
     write(SETUP_KEY,{status:'completed',at:Date.now()});
