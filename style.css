@@ -699,8 +699,8 @@ select {
 .loading-fox {
     --loading-progress: 0%;
     position: relative;
-    width: min(300px, 78vw, 48vh);
-    height: min(300px, 78vw, 48vh);
+    width: min(230px, 64vw, 36vh);
+    height: min(230px, 64vw, 36vh);
     flex-shrink: 0;
     margin-bottom: 12px;
     filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.22));
