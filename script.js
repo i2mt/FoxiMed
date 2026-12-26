@@ -446,7 +446,7 @@ const AppState = {
     window.hideLoadingScreen = function() {
         if(!window.FoxiMedAppReady){const status=document.getElementById('loadingStatus');if(status)status.textContent='راه‌اندازی کامل نشد. صفحه را بازخوانی کنید؛ اگر مشکل ادامه داشت، داده‌ها را پیش از پاک‌سازی پشتیبان بگیرید.';return;}
         if(finishing)return;finishing=true;
-        const wait=Math.max(450,1500-(performance.now()-foxPaintedAt));
+        const wait=Math.max(700,2200-(performance.now()-foxPaintedAt));
         loadingProgress(100,'آماده است');
         setTimeout(finishHide,wait);
     };
