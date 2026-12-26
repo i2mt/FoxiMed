@@ -2,7 +2,7 @@
 // App shell is network-first. Rizeh VAD + offline-ASR .data/.wasm use a
 // stable cache-first model cache independent of ordinary app revisions.
 
-const CACHE_NAME = 'FoxiMed_v5.4.14_natural_persian_greetings_1';
+const CACHE_NAME = 'FoxiMed_v5.4.15_greeting_typo_fix_1';
 // Include the pinned model revision. The previous deployment accidentally
 // stored Koochik bytes under a Rizeh-named cache, so reusing that namespace
 // would keep serving the wrong 127 MB .data file after this release.
@@ -16,7 +16,7 @@ const urlsToCache = [
     './voice-assistant.css?v=43',
     './calculation-core.js?v=36',
     './burns-core.js?v=1',
-    './script.js?v=74',
+    './script.js?v=75',
     './voice-recognition.js?v=42',
     './koochik-asr.js?v=36',
     './koochik-worker.js?v=35',
