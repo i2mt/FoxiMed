@@ -19,11 +19,14 @@
 // manifest.json, service-worker.js's CACHE_NAME) on every release, and add
 // a matching entry to CHANGELOG. Keep entries short — 2-4 real bullet
 // points people would actually notice, not an engineering changelog.
-const APP_VERSION = '5.4.6';
+const APP_VERSION = '5.4.7';
 // Increment this revision whenever a meaningful release note is added.
-const RELEASE_NOTES_REVISION = '5.4.6-bou-bou-theme';
+const RELEASE_NOTES_REVISION = '5.4.7-update-detection-fix';
 
 const CHANGELOG = {
+    '5.4.7': [
+        'بهبود تشخیص و دریافت خودکار نسخه‌های جدید، همراه با نمایش مطمئن‌تر اعلان بروزرسانی'
+    ],
     '5.4.6': [
         'پوستهٔ نئونی «Bou Bou» با رنگ‌های صورتی، بنفش و زرد در حالت روشن و تاریک',
         'هماهنگی رنگ‌ها در صفحهٔ بارگذاری، سطوح برنامه و انتخاب‌گر تم'
@@ -3693,33 +3696,59 @@ function showUpdateBanner() {
 function setupUpdateDetection() {
     if (!('serviceWorker' in navigator)) return;
 
-    let firstInstall = localStorage.getItem('sw_first_install') === null;
-    if (firstInstall) {
+    // A missing legacy flag does NOT mean this is a first install. The
+    // controller is the reliable signal that an older app shell is active.
+    const hadController = !!navigator.serviceWorker.controller;
+    if (!hadController && localStorage.getItem('sw_first_install') === null) {
         localStorage.setItem('sw_first_install', 'true');
     }
 
-    navigator.serviceWorker.ready.then(reg => {
-        if (reg.waiting && !firstInstall) {
-            _pendingWorker = reg.waiting;
+    let registration = null;
+    const revealWaitingUpdate = () => {
+        if (registration && registration.waiting && navigator.serviceWorker.controller) {
+            _pendingWorker = registration.waiting;
             showUpdateBanner();
         }
+    };
+
+    navigator.serviceWorker.ready.then(async reg => {
+        registration = reg;
+        revealWaitingUpdate();
+
         reg.addEventListener('updatefound', () => {
             const newWorker = reg.installing;
             if (!newWorker) return;
             newWorker.addEventListener('statechange', () => {
-                if (newWorker.state === 'installed' && navigator.serviceWorker.controller && !firstInstall) {
+                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
                     _pendingWorker = newWorker;
                     showUpdateBanner();
                 }
             });
         });
+
+        // Force a check now instead of waiting for the browser's periodic
+        // service-worker update interval (especially important for iOS PWAs).
+        try {
+            await reg.update();
+        } catch (error) {
+            console.warn('[SW] update check failed:', String(error));
+        }
+        revealWaitingUpdate();
     });
 
+    const checkForUpdate = () => {
+        if (registration && document.visibilityState === 'visible') {
+            registration.update().catch(error => console.warn('[SW] update check failed:', String(error)));
+        }
+    };
+    window.addEventListener('focus', checkForUpdate);
+    document.addEventListener('visibilitychange', checkForUpdate);
+
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (localStorage.getItem('sw_first_install') === 'true') {
-            localStorage.setItem('sw_first_install', 'false');
-        } else {
+        if (hadController) {
             setTimeout(() => window.location.reload(), 300);
+        } else {
+            localStorage.setItem('sw_first_install', 'false');
         }
     });
 }
