@@ -12,6 +12,8 @@
 .fm-setup-eyebrow{color:var(--text-secondary);font-size:12px;line-height:1.8;margin-bottom:6px}
 .fm-setup h2{margin:0 0 10px;color:var(--text-primary);font-size:24px;line-height:1.7;overflow-wrap:anywhere}
 .fm-setup-description{margin:0 0 22px;color:var(--text-secondary);font-size:14px;line-height:1.9}
+.fm-setup-creator{margin:-12px 0 18px;color:var(--text-secondary);font-size:11px;line-height:1.8;text-align:center;opacity:.85}
+.fm-setup-creator bdi{color:var(--text-primary);font-weight:650;unicode-bidi:isolate}
 .fm-setup-field{display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.7;min-width:0}
 .fm-setup-field>span{font-weight:550}
 .fm-setup-field small{margin-inline-start:5px;font-size:11px;font-weight:400;color:var(--text-secondary)}
