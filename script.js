@@ -3250,6 +3250,8 @@ function showToast(title, message, type = 'info') {
     const icons = { success: 'fas fa-check-circle', error: 'fas fa-times-circle', warning: 'fas fa-exclamation-triangle', info: 'fas fa-info-circle' };
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
+    // The first-launch setup overlay uses z-index: 9999; keep feedback above it.
+    if (document.body.classList.contains('fm-setting-up')) toast.style.zIndex = '10001';
     toast.innerHTML = `
         <i class="toast-icon ${icons[type]}"></i>
         <div class="toast-content"><div class="toast-title">${title}</div><div class="toast-message">${message}</div></div>
