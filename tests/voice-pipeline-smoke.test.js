@@ -511,7 +511,7 @@ function testDeploymentWiring() {
         voiceAssistantCss.includes('flex: 1 1 270px;') &&
         voiceAssistantCss.includes('.voice-orb-zone { flex: 0 0 auto; min-height: 0; }'),
         'assistant layout must use tall-screen space while preserving compact short-phone behavior');
-    assert(read('style.css').includes('width: min(300px, 78vw, 48vh);') &&
+    assert(read('style.css').includes('width: min(150px, 42vw, 22vh);') &&
         read('style.css').includes('.dark-mode .logo {\n    background: transparent;') &&
         read('style.css').includes('.tutorial-fox-mark {') && read('style.css').includes('width: 112px;'),
         'startup and tutorial foxes must be dominant while the header fox remains unboxed');
