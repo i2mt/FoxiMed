@@ -19,11 +19,17 @@
 // manifest.json, service-worker.js's CACHE_NAME) on every release, and add
 // a matching entry to CHANGELOG. Keep entries short — 2-4 real bullet
 // points people would actually notice, not an engineering changelog.
-const APP_VERSION = '5.4.25';
+const APP_VERSION = '5.4.26';
 // Increment this revision whenever a meaningful release note is added.
-const RELEASE_NOTES_REVISION = '5.4.25-two-day-update-roundup';
+const RELEASE_NOTES_REVISION = '5.4.26-swanrise-yellow-red';
 
 const CHANGELOG = {
+    '5.4.26': [
+        'پوستهٔ Swanrise اصلاح شد: زردِ روشن و خالص در کنار قرمزِ واضح، با جدایی رنگی بیشتر و بدون حس نارنجی؛ در حالت روشن و تاریک.',
+        'مرور تغییرات دو روز اخیر: پوسته‌های Bou Bou و Swanrise، بازطراحی واکنش‌گرای صفحهٔ بارگذاری و هماهنگی آن با تم‌ها.',
+        'پیام‌های خوشامدگویی طبیعی‌تر و متنوع‌تر شده‌اند؛ پیام‌های عمومی بازیگوش‌ترند و خوشامدگویی‌های اختصاصی نام‌ها جداگانه حفظ شده‌اند.',
+        'به‌روزرسانی خودکار و بررسی دستی مطمئن‌تر شده‌اند؛ راه‌اندازی اولیه فقط برای نصب‌های تازه نمایش داده می‌شود و کاربران قبلی مستقیم وارد برنامه می‌شوند.'
+    ],
     '5.4.25': [
         'دو پوستهٔ تازه به برنامه اضافه شده‌اند: «Bou Bou» با صورتی، بنفش و زرد و «Swanrise» با قرمز و زردِ واضح؛ هر دو در حالت روشن و تاریک، از مسیر تنظیمات ← ظاهر قابل انتخاب‌اند.',
         'صفحهٔ بارگذاری بازطراحی شده است: ظاهر حرفه‌ای‌تر، هماهنگی با رنگ تم، چیدمان واکنش‌گرا، نمایش مرحله‌ای اجزا و ورود نرم نام سازنده؛ زمان نمایش هم برای دیده‌شدن طراحی تنظیم شده است.',
@@ -507,8 +513,8 @@ const AppState = {
         forest:  { light: 'linear-gradient(145deg, #22c55e 0%, #14b8a6 100%)', dark: 'linear-gradient(145deg, #14532d 0%, #115e59 100%)' },
         boubou:  { light: 'linear-gradient(145deg, #9d174d 0%, #6b21a8 100%)', dark: 'linear-gradient(145deg, #190d2b 0%, #321044 100%)' },
         swanrise: {
-            light: 'radial-gradient(ellipse at 78% 24%, rgba(250,204,21,.28), transparent 42%), radial-gradient(ellipse at 14% 82%, rgba(220,38,38,.18), transparent 43%), linear-gradient(145deg,#fffdf4 0%,#fffaf0 55%,#fffdf5 100%)',
-            dark: 'radial-gradient(ellipse at 78% 24%, rgba(250,204,21,.20), transparent 42%), radial-gradient(ellipse at 14% 82%, rgba(220,38,38,.26), transparent 43%), linear-gradient(145deg,#190f12 0%,#241315 55%,#171014 100%)'
+            light: 'radial-gradient(ellipse at 78% 24%, rgba(255,223,0,.42), transparent 42%), radial-gradient(ellipse at 14% 82%, rgba(220,38,38,.24), transparent 43%), linear-gradient(145deg,#fffdf4 0%,#fffaf0 55%,#fffdf5 100%)',
+            dark: 'radial-gradient(ellipse at 78% 24%, rgba(255,223,0,.34), transparent 42%), radial-gradient(ellipse at 14% 82%, rgba(220,38,38,.32), transparent 43%), linear-gradient(145deg,#190f12 0%,#241315 55%,#171014 100%)'
         }
     };
 
@@ -3984,15 +3990,15 @@ const THEMES = {
             '--primary':          '#dc2626',
             '--primary-dark':     '#b91c1c',
             '--primary-light':    'rgba(220,38,38,0.10)',
-            '--gradient-primary': 'linear-gradient(110deg,#dc2626 0%,#dc2626 47%,#facc15 53%,#facc15 100%)',
-            '--secondary':        '#facc15',
+            '--gradient-primary': 'linear-gradient(110deg,#dc2626 0%,#dc2626 49%,#ffdf00 51%,#ffdf00 100%)',
+            '--secondary':        '#ffdf00',
         },
         dark: {
             '--primary':          '#f87171',
             '--primary-dark':     '#ef4444',
             '--primary-light':    'rgba(248,113,113,0.16)',
-            '--gradient-primary': 'linear-gradient(110deg,#ef4444 0%,#ef4444 47%,#facc15 53%,#facc15 100%)',
-            '--secondary':        '#facc15',
+            '--gradient-primary': 'linear-gradient(110deg,#ef4444 0%,#ef4444 49%,#ffdf00 51%,#ffdf00 100%)',
+            '--secondary':        '#ffdf00',
         }
     }
 };

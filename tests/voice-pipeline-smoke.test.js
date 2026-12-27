@@ -453,18 +453,18 @@ function testDeploymentWiring() {
     assert(welcome.includes('if(fresh){') && welcome.includes('Existing installations skip onboarding and go straight to the app.') &&
         welcome.includes('open(true,false)'),
         'existing installations must bypass first-run setup and its invitation entirely');
-    const currentChangelog = script.slice(script.indexOf("'5.4.25': ["), script.indexOf("'5.4.24': ["));
+    const currentChangelog = script.slice(script.indexOf("'5.4.26': ["), script.indexOf("'5.4.25': ["));
     assert(currentChangelog.includes('Bou Bou') && currentChangelog.includes('Swanrise') &&
         currentChangelog.includes('قرمز') && currentChangelog.includes('زرد') &&
         currentChangelog.includes('صفحهٔ بارگذاری') && currentChangelog.includes('خوشامدگویی') &&
-        currentChangelog.includes('به‌روزرسانی‌ها') && currentChangelog.includes('نصب‌های تازه'),
-        'the current release note must summarize both new themes, the loading redesign, greeting refresh, update reliability and setup changes');
+        currentChangelog.includes('به‌روزرسانی') && currentChangelog.includes('نصب‌های تازه'),
+        'the current release note must summarize Swanrise color correction and the two-day themes, loading, greeting, update and setup improvements');
     assert(welcome.includes("['boubou','swanrise'].includes(n.dataset.theme)") &&
         welcome.includes('fm-setup-new-tag') && welcomeCss.includes('.fm-setup-new-tag') &&
-        index.includes('data-theme="swanrise"') && script.includes("'--secondary':        '#facc15'") &&
+        index.includes('data-theme="swanrise"') && script.includes("'--secondary':        '#ffdf00'") &&
         script.includes("'--primary':          '#dc2626'") &&
         script.includes("'--primary':          '#f87171'") &&
-        script.includes('rgba(250,204,21,.28)'),
+        script.includes('rgba(255,223,0,.42)'),
         'Swanrise must use distinct red and yellow accents across Settings, setup, and loading screen');
     assert(index.includes('welcome.js?v=3') && index.includes('welcome.css?v=3') &&
         serviceWorker.includes('./welcome.js?v=4') && serviceWorker.includes('./welcome.css?v=3'),
