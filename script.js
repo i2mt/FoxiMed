@@ -19,11 +19,15 @@
 // manifest.json, service-worker.js's CACHE_NAME) on every release, and add
 // a matching entry to CHANGELOG. Keep entries short — 2-4 real bullet
 // points people would actually notice, not an engineering changelog.
-const APP_VERSION = '5.4.23';
+const APP_VERSION = '5.4.24';
 // Increment this revision whenever a meaningful release note is added.
-const RELEASE_NOTES_REVISION = '5.4.23-swanrise-theme';
+const RELEASE_NOTES_REVISION = '5.4.24-swanrise-color-balance';
 
 const CHANGELOG = {
+    '5.4.24': [
+        'بازتنظیم رنگ‌های پوستهٔ Swanrise برای تفکیک واضح‌تر قرمز و زرد و حذف ته‌رنگ نارنجی.',
+        'هماهنگی دوبارهٔ طیف قرمز و زرد در نشانگرها و نور محیطی صفحهٔ بارگذاری.'
+    ],
     '5.4.23': [
         'افزودن پوستهٔ تازهٔ «Swanrise» با ترکیب زرشکی و طلایی در حالت روشن و تاریک؛ از تنظیمات ← ظاهر امتحانش کن.',
         'هماهنگ‌سازی رنگ‌ها و نور محیطی صفحهٔ بارگذاری با پوستهٔ Swanrise، بدون افزودن عنصر یا انیمیشن تازه.'
@@ -497,8 +501,8 @@ const AppState = {
         forest:  { light: 'linear-gradient(145deg, #22c55e 0%, #14b8a6 100%)', dark: 'linear-gradient(145deg, #14532d 0%, #115e59 100%)' },
         boubou:  { light: 'linear-gradient(145deg, #9d174d 0%, #6b21a8 100%)', dark: 'linear-gradient(145deg, #190d2b 0%, #321044 100%)' },
         swanrise: {
-            light: 'radial-gradient(ellipse at 50% 28%, rgba(245,158,11,.22), transparent 48%), radial-gradient(ellipse at 12% 88%, rgba(185,28,28,.15), transparent 42%), linear-gradient(145deg,#fffaf0 0%,#fff1e5 54%,#fff8e7 100%)',
-            dark: 'radial-gradient(ellipse at 50% 28%, rgba(245,158,11,.18), transparent 48%), radial-gradient(ellipse at 12% 88%, rgba(220,38,38,.22), transparent 44%), linear-gradient(145deg,#190f12 0%,#281416 54%,#211314 100%)'
+            light: 'radial-gradient(ellipse at 78% 24%, rgba(250,204,21,.28), transparent 42%), radial-gradient(ellipse at 14% 82%, rgba(220,38,38,.18), transparent 43%), linear-gradient(145deg,#fffdf4 0%,#fffaf0 55%,#fffdf5 100%)',
+            dark: 'radial-gradient(ellipse at 78% 24%, rgba(250,204,21,.20), transparent 42%), radial-gradient(ellipse at 14% 82%, rgba(220,38,38,.26), transparent 43%), linear-gradient(145deg,#190f12 0%,#241315 55%,#171014 100%)'
         }
     };
 
@@ -3971,18 +3975,18 @@ const THEMES = {
     },
     swanrise: {
         light: {
-            '--primary':          '#b91c1c',
-            '--primary-dark':     '#991b1b',
-            '--primary-light':    'rgba(185,28,28,0.10)',
-            '--gradient-primary': 'linear-gradient(135deg,#dc2626 0%,#b91c1c 58%,#d99a22 100%)',
-            '--secondary':        '#d69e22',
+            '--primary':          '#dc2626',
+            '--primary-dark':     '#b91c1c',
+            '--primary-light':    'rgba(220,38,38,0.10)',
+            '--gradient-primary': 'linear-gradient(110deg,#dc2626 0%,#dc2626 47%,#facc15 53%,#facc15 100%)',
+            '--secondary':        '#facc15',
         },
         dark: {
             '--primary':          '#f87171',
             '--primary-dark':     '#ef4444',
             '--primary-light':    'rgba(248,113,113,0.16)',
-            '--gradient-primary': 'linear-gradient(135deg,#ef4444 0%,#f59e0b 100%)',
-            '--secondary':        '#fbbf24',
+            '--gradient-primary': 'linear-gradient(110deg,#ef4444 0%,#ef4444 47%,#facc15 53%,#facc15 100%)',
+            '--secondary':        '#facc15',
         }
     }
 };

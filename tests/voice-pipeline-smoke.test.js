@@ -453,14 +453,17 @@ function testDeploymentWiring() {
     assert(welcome.includes('if(fresh){') && welcome.includes('Existing installations skip onboarding and go straight to the app.') &&
         welcome.includes('open(true,false)'),
         'existing installations must bypass first-run setup and its invitation entirely');
-    const currentChangelog = script.slice(script.indexOf("'5.4.23': ["), script.indexOf("'5.4.22': ["));
-    assert(currentChangelog.includes('Swanrise') && currentChangelog.includes('زرشکی') &&
-        currentChangelog.includes('صفحهٔ بارگذاری') && currentChangelog.includes('تنظیمات'),
+    const currentChangelog = script.slice(script.indexOf("'5.4.24': ["), script.indexOf("'5.4.23': ["));
+    assert(currentChangelog.includes('Swanrise') && currentChangelog.includes('قرمز') &&
+        currentChangelog.includes('زرد') && currentChangelog.includes('نارنجی'),
         'the current release note must summarize the recent theme, greeting, loading-screen and update improvements');
     assert(welcome.includes("['boubou','swanrise'].includes(n.dataset.theme)") &&
         welcome.includes('fm-setup-new-tag') && welcomeCss.includes('.fm-setup-new-tag') &&
-        index.includes('data-theme="swanrise"') && script.includes('swanrise: {'),
-        'Swanrise must appear in Settings, first-run setup, and both loading-screen palettes');
+        index.includes('data-theme="swanrise"') && script.includes("'--secondary':        '#facc15'") &&
+        script.includes("'--primary':          '#dc2626'") &&
+        script.includes("'--primary':          '#f87171'") &&
+        script.includes('rgba(250,204,21,.28)'),
+        'Swanrise must use distinct red and yellow accents across Settings, setup, and loading screen');
     assert(index.includes('welcome.js?v=3') && index.includes('welcome.css?v=3') &&
         serviceWorker.includes('./welcome.js?v=4') && serviceWorker.includes('./welcome.css?v=3'),
         'the updated first-run theme chooser assets must be cache-busted in the page and service worker');
