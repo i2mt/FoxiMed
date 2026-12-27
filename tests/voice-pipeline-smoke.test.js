@@ -461,12 +461,12 @@ function testDeploymentWiring() {
         'the current release note must cover the Swanrise gold/crimson redesign and the full two-day feature/fix roundup');
     assert(welcome.includes("['boubou','swanrise'].includes(n.dataset.theme)") &&
         welcome.includes('fm-setup-new-tag') && welcomeCss.includes('.fm-setup-new-tag') &&
-        index.includes('data-theme="swanrise"') && script.includes("'--secondary':        '#facc15'") &&
-        script.includes("'--primary':          '#e11d2e'") &&
-        script.includes("'--primary':          '#f04444'") &&
-        script.includes('rgba(250,204,21,.30)') &&
-        script.includes('#f59e0b 68%,#facc15 100%') &&
-        !script.includes('#991b1b 47%,#f4c542 53%'),
+        index.includes('data-theme="swanrise"') && script.includes("'--secondary':        '#eab308'") &&
+        script.includes("'--primary':          '#b91c1c'") &&
+        script.includes("'--primary':          '#ef4444'") &&
+        script.includes('rgba(234,179,8,.25)') &&
+        script.includes('linear-gradient(115deg in oklab,#6f1020 0%,#8f1523 24%,#b91c1c 48%,#dc2626 62%,#eab308 86%,#facc15 100%)') &&
+        !script.includes('#f59e0b 68%,#facc15 100%'),
         'Swanrise must use distinct red and yellow accents across Settings, setup, and loading screen');
     assert(index.includes('welcome.js?v=3') && index.includes('welcome.css?v=3') &&
         serviceWorker.includes('./welcome.js?v=4') && serviceWorker.includes('./welcome.css?v=3'),
