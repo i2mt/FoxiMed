@@ -19,11 +19,15 @@
 // manifest.json, service-worker.js's CACHE_NAME) on every release, and add
 // a matching entry to CHANGELOG. Keep entries short — 2-4 real bullet
 // points people would actually notice, not an engineering changelog.
-const APP_VERSION = '5.4.17';
+const APP_VERSION = '5.4.18';
 // Increment this revision whenever a meaningful release note is added.
-const RELEASE_NOTES_REVISION = '5.4.17-themed-loading-redesign';
+const RELEASE_NOTES_REVISION = '5.4.18-loading-screen-signature-redesign';
 
 const CHANGELOG = {
+    '5.4.18': [
+        'بازطراحی چشمگیر صفحهٔ بارگذاری با هویت بصری تازه، پنل شیشه‌ای و نشانگر وضعیت زنده',
+        'افزودن حلقهٔ متحرک دور نشان روباه و چیدمان تازه برای نمایشگرهای کوچک و عریض'
+    ],
     '5.4.17': [
         'بازطراحی صفحهٔ بارگذاری با هماهنگی کامل رنگ تم و حالت روشن و تاریک',
         'بهبود چیدمان واکنش‌گرا برای موبایل، تبلت و نمایشگرهای عریض'
