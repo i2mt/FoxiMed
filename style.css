@@ -818,11 +818,36 @@ select {
     color: rgba(255, 255, 255, 0.42);
     font-weight: 600;
     letter-spacing: 0.3px;
+    opacity: 0;
+    transform: translateY(-18px);
+    animation: loadingCreditDrop 620ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+}
+
+@keyframes loadingCreditDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .loading-fox::after { animation: none; }
     .loading-fox-fill { transition-duration: 0.01ms; }
+    .loading-credit strong {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+body.low-power-mode .loading-credit strong {
+    animation: none;
+    opacity: 1;
+    transform: none;
 }
 
 /* ===============================
