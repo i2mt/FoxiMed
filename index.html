@@ -17,7 +17,7 @@
     <meta name="theme-color" content="#0f172a" id="themeColorMeta">
     <title>FoxiMed | دستیار محاسبات بالینی</title>
     <meta name="description" content="دستیار هوشمند پرستاری — FoxiMed">
-    <!-- 5.4.17: Pages rebuild trigger; startup smoke assertions aligned. -->
+    <!-- 5.4.21: Release notes and first-run Bou Bou theme marker. -->
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="drug-reference.css?v=10">
     <link rel="stylesheet" href="settings.css?v=3">
     <link rel="stylesheet" href="onboarding.css?v=1">
-    <link rel="stylesheet" href="welcome.css?v=2">
+    <link rel="stylesheet" href="welcome.css?v=3">
     <link rel="stylesheet" href="calculator-guidance.css?v=1">
     <link rel="stylesheet" href="reference-offline.css?v=2">
 </head>
@@ -63,7 +63,7 @@
                 <div class="loading-status" id="loadingStatus">در حال بارگذاری پایگاه داده دارویی...</div>
             </div>
             <div class="loading-meta">
-                <span>نسخه 5.4.20</span>
+                <span>نسخه 5.4.21</span>
                 <span class="loading-meta-dot" aria-hidden="true"></span>
                 <span>محاسبه آفلاین · مرجع با دریافت اختیاری</span>
             </div>
@@ -2126,7 +2126,7 @@
                 <section class="settings-group settings-card" data-settings-section="about">
                     <button type="button" id="settings-trigger-about" class="settings-card-trigger" data-settings-toggle aria-expanded="false" aria-controls="settings-panel-about"><i class="fas fa-info-circle"></i><span class="settings-card-title"> درباره</span><i class="fas fa-chevron-down settings-chevron" aria-hidden="true"></i></button><div class="settings-group-content" id="settings-panel-about" role="region" aria-labelledby="settings-trigger-about" hidden>
                     <div class="about-info">
-                        <div class="about-row"><span>نسخه</span><span>5.4.17</span></div>
+                        <div class="about-row"><span>نسخه</span><span>5.4.21</span></div>
                         <div class="about-row"><span>داروهای محاسبه‌گر</span><span id="drugCount">12</span></div>
                         <div class="about-row"><span>آخرین به‌روزرسانی</span><span id="lastUpdate">—</span></div>
                     </div>
@@ -2200,14 +2200,14 @@
     <script src="converters.js?v=3"></script>
     <script src="calculation-core.js?v=36"></script>
     <script src="burns-core.js?v=1"></script>
-    <script src="script.js?v=80"></script>
+    <script src="script.js?v=81"></script>
     <script src="drug-reference-data.js?v=2"></script>
     <script src="drug-reference-catalog.js?v=1"></script>
     <script src="drug-reference-index.js?v=3"></script>
     <script src="drug-reference-presentation.js?v=2"></script>
     <script src="drug-reference.js?v=11"></script>
     <script src="onboarding.js?v=5"></script>
-    <script src="welcome.js?v=2"></script>
+    <script src="welcome.js?v=3"></script>
     <script src="calculator-guidance.js?v=1"></script>
     <script src="reference-offline.js?v=6"></script>
     <script src="koochik-asr.js?v=36"></script>
@@ -2217,7 +2217,7 @@
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('service-worker.js?v=80', { updateViaCache: 'none' });
+                navigator.serviceWorker.register('service-worker.js?v=81', { updateViaCache: 'none' });
             });
         }
     </script>

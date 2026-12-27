@@ -139,3 +139,6 @@
 .fm-setup-large-text .fm-setup-swatches,.fm-setup-large-text .fm-setup-modes{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
 .fm-setup-large-text .fm-setup-swatches button,.fm-setup-large-text .fm-setup-modes button{overflow-wrap:normal;word-break:normal}
 @media(max-height:450px){.fm-setup-large-text .fm-setup-actions button{padding-block:2px}.fm-theme-screen .fm-setup-header{padding-block:4px}}
+
+/* Clearly mark the newly introduced Bou Bou palette in first-run setup. */
+.fm-setup-new-tag{display:inline-flex;align-items:center;justify-content:center;padding:2px 7px;border-radius:999px;background:var(--primary-light);color:var(--primary);font:700 9px/1.5 var(--font-persian);white-space:nowrap}

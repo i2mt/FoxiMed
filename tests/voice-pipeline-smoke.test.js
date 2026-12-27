@@ -406,6 +406,8 @@ function testDeploymentWiring() {
     const index = read('index.html');
     const manifest = read('manifest.json');
     const script = read('script.js');
+    const welcome = read('welcome.js');
+    const welcomeCss = read('welcome.css');
     const onboarding = read('onboarding.js');
     const voiceEngine = read('voice-recognition.js');
     const voiceUi = read('voice-ui.js');
@@ -445,6 +447,20 @@ function testDeploymentWiring() {
         script.includes('setLastSeenVersion(RELEASE_NOTES_REVISION)') &&
         script.includes('lastSeen !== RELEASE_NOTES_REVISION'),
         'users who saw the brief 5.2 maintenance note must receive the restored major changelog once');
+    assert(script.includes("window.addEventListener('foximed:setup-closed', showWhatsNewAfterSetup, { once: true })") &&
+        !welcome.includes('setLastSeenVersion(RELEASE_NOTES_REVISION)'),
+        'the setup invitation must not consume the release note; existing users must see it after setup closes');
+    const currentChangelog = script.slice(script.indexOf("'5.4.21': ["), script.indexOf("'5.4.20': ["));
+    assert(currentChangelog.includes('Bou Bou') && currentChangelog.includes('تنظیمات') &&
+        currentChangelog.includes('خوشامدگویی') && currentChangelog.includes('صفحهٔ بارگذاری') &&
+        currentChangelog.includes('به‌روزرسانی'),
+        'the current release note must summarize the recent theme, greeting, loading-screen and update improvements');
+    assert(welcome.includes("n.dataset.theme==='boubou'") &&
+        welcome.includes('fm-setup-new-tag') && welcomeCss.includes('.fm-setup-new-tag'),
+        'Bou Bou must appear with a new-theme marker in the first-run theme chooser');
+    assert(index.includes('welcome.js?v=3') && index.includes('welcome.css?v=3') &&
+        serviceWorker.includes('./welcome.js?v=3') && serviceWorker.includes('./welcome.css?v=3'),
+        'the updated first-run theme chooser assets must be cache-busted in the page and service worker');
     const v52Changelog = script.slice(script.indexOf("'5.2.0': ["), script.indexOf("'5.1.0': ["));
     assert(v52Changelog.includes('دستیار هوشمند فارسی با فرمان صوتی آفلاین') &&
         v52Changelog.includes('پوستهٔ رنگی جدید «DreamFire»') &&

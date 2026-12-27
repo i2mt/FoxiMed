@@ -19,11 +19,17 @@
 // manifest.json, service-worker.js's CACHE_NAME) on every release, and add
 // a matching entry to CHANGELOG. Keep entries short — 2-4 real bullet
 // points people would actually notice, not an engineering changelog.
-const APP_VERSION = '5.4.20';
+const APP_VERSION = '5.4.21';
 // Increment this revision whenever a meaningful release note is added.
-const RELEASE_NOTES_REVISION = '5.4.20-premium-loading-composition'
+const RELEASE_NOTES_REVISION = '5.4.21-release-notes-and-boubou-setup';
 
 const CHANGELOG = {
+    '5.4.21': [
+        'پوستهٔ نئونی «Bou Bou» با رنگ‌های صورتی، بنفش و زرد؛ برای امتحانش از تنظیمات ← ظاهر، رنگ تم را انتخاب کن.',
+        'بازنویسی و تنوع‌بخشی به پیام‌های خوشامدگویی با لحنی طبیعی‌تر و بازیگوش‌تر.',
+        'بازطراحی صفحهٔ بارگذاری با هویت بصری تازه، هماهنگی با تم و حالت روشن و تاریک، و ورود مرحله‌ای اجزای صفحه.',
+        'بهبود تشخیص و دریافت خودکار به‌روزرسانی‌ها و اصلاح بررسی دستی؛ نمایش بهتر وضعیت نصب نسخهٔ جدید.'
+    ],
     '5.4.20': [
         'بازطراحی صفحهٔ بارگذاری با ترکیب‌بندی باز، پس‌زمینهٔ عمیق‌تر و هویت بصری نزدیک‌تر به پیش‌نمایش',
         'افزودن ورود مرحله‌ای و هماهنگ نشان روباه، نام برنامه و بخش بارگذاری'
@@ -281,26 +287,29 @@ function showWhatsNewModal(force) {
 }
 
 function checkForWhatsNewOnLoad() {
-    // The welcome invitation covers this release without a second startup modal.
-    if (window.FoxiMedWelcome?.pending || window.FoxiMedWelcome?.active) {
-        setLastSeenVersion(RELEASE_NOTES_REVISION);
-        return;
-    }
-    const lastSeen = getLastSeenVersion();
-    // No record at all = fresh install; just mark current version as seen
-    // without showing anything, so the FIRST time this feature ships it
-    // doesn't retroactively show a changelog to existing users out of
-    // nowhere, and new installs don't see it either (onboarding covers that).
-    if (!lastSeen) {
-        setLastSeenVersion(RELEASE_NOTES_REVISION);
-        if (HAS_PRE_V5_INSTALL) {
+    function showWhatsNewAfterSetup() {
+        const lastSeen = getLastSeenVersion();
+        // No stored revision on a genuinely new install: onboarding is enough.
+        // Existing pre-v5 installs still receive the release summary once.
+        if (!lastSeen) {
+            setLastSeenVersion(RELEASE_NOTES_REVISION);
+            if (HAS_PRE_V5_INSTALL) {
+                setTimeout(function () { showWhatsNewModal(false); }, 600);
+            }
+            return;
+        }
+        if (lastSeen !== RELEASE_NOTES_REVISION) {
             setTimeout(function () { showWhatsNewModal(false); }, 600);
         }
+    }
+
+    // Do not let the setup invitation consume the changelog revision.
+    // Existing users see What's New as soon as they finish or dismiss setup.
+    if (window.FoxiMedWelcome?.pending || window.FoxiMedWelcome?.active) {
+        window.addEventListener('foximed:setup-closed', showWhatsNewAfterSetup, { once: true });
         return;
     }
-    if (lastSeen !== RELEASE_NOTES_REVISION) {
-        setTimeout(function () { showWhatsNewModal(false); }, 600);
-    }
+    showWhatsNewAfterSetup();
 }
 
 // ============================================
