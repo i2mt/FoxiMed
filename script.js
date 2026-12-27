@@ -19,11 +19,15 @@
 // manifest.json, service-worker.js's CACHE_NAME) on every release, and add
 // a matching entry to CHANGELOG. Keep entries short — 2-4 real bullet
 // points people would actually notice, not an engineering changelog.
-const APP_VERSION = '5.4.22';
+const APP_VERSION = '5.4.23';
 // Increment this revision whenever a meaningful release note is added.
-const RELEASE_NOTES_REVISION = '5.4.22-release-notes-without-legacy-setup';
+const RELEASE_NOTES_REVISION = '5.4.23-swanrise-theme';
 
 const CHANGELOG = {
+    '5.4.23': [
+        'افزودن پوستهٔ تازهٔ «Swanrise» با ترکیب زرشکی و طلایی در حالت روشن و تاریک؛ از تنظیمات ← ظاهر امتحانش کن.',
+        'هماهنگ‌سازی رنگ‌ها و نور محیطی صفحهٔ بارگذاری با پوستهٔ Swanrise، بدون افزودن عنصر یا انیمیشن تازه.'
+    ],
     '5.4.22': [
         'پوستهٔ نئونی «Bou Bou» با رنگ‌های صورتی، بنفش و زرد؛ برای امتحانش از تنظیمات ← ظاهر، رنگ تم را انتخاب کن.',
         'بازنویسی و تنوع‌بخشی به پیام‌های خوشامدگویی با لحنی طبیعی‌تر و بازیگوش‌تر.',
@@ -491,7 +495,11 @@ const AppState = {
         ocean:   { light: 'linear-gradient(145deg, #0ea5e9 0%, #0d9488 100%)', dark: 'linear-gradient(145deg, #0c4a6e 0%, #0f3a3a 100%)' },
         rose:    { light: 'linear-gradient(145deg, #f43f5e 0%, #ec4899 100%)', dark: 'linear-gradient(145deg, #2d1321 0%, #1f0f18 100%)' },
         forest:  { light: 'linear-gradient(145deg, #22c55e 0%, #14b8a6 100%)', dark: 'linear-gradient(145deg, #14532d 0%, #115e59 100%)' },
-        boubou:  { light: 'linear-gradient(145deg, #9d174d 0%, #6b21a8 100%)', dark: 'linear-gradient(145deg, #190d2b 0%, #321044 100%)' }
+        boubou:  { light: 'linear-gradient(145deg, #9d174d 0%, #6b21a8 100%)', dark: 'linear-gradient(145deg, #190d2b 0%, #321044 100%)' },
+        swanrise: {
+            light: 'radial-gradient(ellipse at 50% 28%, rgba(245,158,11,.22), transparent 48%), radial-gradient(ellipse at 12% 88%, rgba(185,28,28,.15), transparent 42%), linear-gradient(145deg,#fffaf0 0%,#fff1e5 54%,#fff8e7 100%)',
+            dark: 'radial-gradient(ellipse at 50% 28%, rgba(245,158,11,.18), transparent 48%), radial-gradient(ellipse at 12% 88%, rgba(220,38,38,.22), transparent 44%), linear-gradient(145deg,#190f12 0%,#281416 54%,#211314 100%)'
+        }
     };
 
     const fallbackLight = 'linear-gradient(145deg, #667eea 0%, #764ba2 100%)';
@@ -3960,6 +3968,22 @@ const THEMES = {
             '--gradient-primary': 'linear-gradient(135deg,#ec4899 0%,#8b5cf6 100%)',
             '--secondary':        '#fde047',
         }
+    },
+    swanrise: {
+        light: {
+            '--primary':          '#b91c1c',
+            '--primary-dark':     '#991b1b',
+            '--primary-light':    'rgba(185,28,28,0.10)',
+            '--gradient-primary': 'linear-gradient(135deg,#dc2626 0%,#b91c1c 58%,#d99a22 100%)',
+            '--secondary':        '#d69e22',
+        },
+        dark: {
+            '--primary':          '#f87171',
+            '--primary-dark':     '#ef4444',
+            '--primary-light':    'rgba(248,113,113,0.16)',
+            '--gradient-primary': 'linear-gradient(135deg,#ef4444 0%,#f59e0b 100%)',
+            '--secondary':        '#fbbf24',
+        }
     }
 };
 
@@ -3970,7 +3994,7 @@ function applyTheme(themeName) {
     const root = document.documentElement;
     const isHedo = palette === THEMES.default;
     document.body.dataset.colorTheme = isHedo ? 'default' : themeName;
-    const neonSurfaces = themeName === 'boubou' ? (isDark ? {
+    const themedSurfaces = themeName === 'boubou' ? (isDark ? {
         '--bg-primary':'#160d20',
         '--bg-secondary':'#21122e',
         '--surface':'#271633',
@@ -3984,10 +4008,24 @@ function applyTheme(themeName) {
         '--surface-elevated':'#fff7ff',
         '--border':'#f0d4f5',
         '--border-light':'#fae8ff'
+    }) : themeName === 'swanrise' ? (isDark ? {
+        '--bg-primary':'#1c1112',
+        '--bg-secondary':'#291719',
+        '--surface':'#321d1d',
+        '--surface-elevated':'#412526',
+        '--border':'#633737',
+        '--border-light':'#4a2b2c'
+    } : {
+        '--bg-primary':'#fffaf0',
+        '--bg-secondary':'#fff1dc',
+        '--surface':'#fffdf8',
+        '--surface-elevated':'#fff7e8',
+        '--border':'#f1dfc2',
+        '--border-light':'#f8ecd8'
     }) : null;
     const themedSurfaceKeys=['--bg-primary','--bg-secondary','--surface','--surface-elevated','--border','--border-light'];
     themedSurfaceKeys.forEach(k => {
-        if(neonSurfaces) document.body.style.setProperty(k,neonSurfaces[k]);
+        if(themedSurfaces) document.body.style.setProperty(k,themedSurfaces[k]);
         else document.body.style.removeProperty(k);
     });
     if (isHedo) {
@@ -3996,8 +4034,8 @@ function applyTheme(themeName) {
     } else {
         Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
     }
-    const headingColors = {default:'#93c5fd',fox:'#fdba74',ocean:'#7dd3fc',rose:'#fda4af',forest:'#86efac',dreamfire:'#f9a8d4',boubou:'#f5d0fe'};
-    const lightHeadings={default:'#4338ca',fox:'#9a3412',ocean:'#075985',rose:'#9f1239',forest:'#166534',dreamfire:'#881337',boubou:'#86198f'};
+    const headingColors = {default:'#93c5fd',fox:'#fdba74',ocean:'#7dd3fc',rose:'#fda4af',forest:'#86efac',dreamfire:'#f9a8d4',boubou:'#f5d0fe',swanrise:'#fecaca'};
+    const lightHeadings={default:'#4338ca',fox:'#9a3412',ocean:'#075985',rose:'#9f1239',forest:'#166534',dreamfire:'#881337',boubou:'#86198f',swanrise:'#991b1b'};
     root.style.setProperty('--heading-color',isDark && isHedo ? 'var(--primary)' : isDark ? (headingColors[themeName] || headingColors.default) : (lightHeadings[themeName] || lightHeadings.default));
     const meta = document.getElementById('themeColorMeta');
     if (meta) meta.content = isDark ? '#1f2937' : '#ffffff';

@@ -453,16 +453,16 @@ function testDeploymentWiring() {
     assert(welcome.includes('if(fresh){') && welcome.includes('Existing installations skip onboarding and go straight to the app.') &&
         welcome.includes('open(true,false)'),
         'existing installations must bypass first-run setup and its invitation entirely');
-    const currentChangelog = script.slice(script.indexOf("'5.4.21': ["), script.indexOf("'5.4.20': ["));
-    assert(currentChangelog.includes('Bou Bou') && currentChangelog.includes('تنظیمات') &&
-        currentChangelog.includes('خوشامدگویی') && currentChangelog.includes('صفحهٔ بارگذاری') &&
-        currentChangelog.includes('به‌روزرسانی'),
+    const currentChangelog = script.slice(script.indexOf("'5.4.23': ["), script.indexOf("'5.4.22': ["));
+    assert(currentChangelog.includes('Swanrise') && currentChangelog.includes('زرشکی') &&
+        currentChangelog.includes('صفحهٔ بارگذاری') && currentChangelog.includes('تنظیمات'),
         'the current release note must summarize the recent theme, greeting, loading-screen and update improvements');
-    assert(welcome.includes("n.dataset.theme==='boubou'") &&
-        welcome.includes('fm-setup-new-tag') && welcomeCss.includes('.fm-setup-new-tag'),
-        'Bou Bou must appear with a new-theme marker in the first-run theme chooser');
+    assert(welcome.includes("['boubou','swanrise'].includes(n.dataset.theme)") &&
+        welcome.includes('fm-setup-new-tag') && welcomeCss.includes('.fm-setup-new-tag') &&
+        index.includes('data-theme="swanrise"') && script.includes('swanrise: {'),
+        'Swanrise must appear in Settings, first-run setup, and both loading-screen palettes');
     assert(index.includes('welcome.js?v=3') && index.includes('welcome.css?v=3') &&
-        serviceWorker.includes('./welcome.js?v=3') && serviceWorker.includes('./welcome.css?v=3'),
+        serviceWorker.includes('./welcome.js?v=4') && serviceWorker.includes('./welcome.css?v=3'),
         'the updated first-run theme chooser assets must be cache-busted in the page and service worker');
     const v52Changelog = script.slice(script.indexOf("'5.2.0': ["), script.indexOf("'5.1.0': ["));
     assert(v52Changelog.includes('دستیار هوشمند فارسی با فرمان صوتی آفلاین') &&
