@@ -19,11 +19,17 @@
 // manifest.json, service-worker.js's CACHE_NAME) on every release, and add
 // a matching entry to CHANGELOG. Keep entries short — 2-4 real bullet
 // points people would actually notice, not an engineering changelog.
-const APP_VERSION = '5.4.24';
+const APP_VERSION = '5.4.25';
 // Increment this revision whenever a meaningful release note is added.
-const RELEASE_NOTES_REVISION = '5.4.24-swanrise-color-balance';
+const RELEASE_NOTES_REVISION = '5.4.25-two-day-update-roundup';
 
 const CHANGELOG = {
+    '5.4.25': [
+        'دو پوستهٔ تازه به برنامه اضافه شده‌اند: «Bou Bou» با صورتی، بنفش و زرد و «Swanrise» با قرمز و زردِ واضح؛ هر دو در حالت روشن و تاریک، از مسیر تنظیمات ← ظاهر قابل انتخاب‌اند.',
+        'صفحهٔ بارگذاری بازطراحی شده است: ظاهر حرفه‌ای‌تر، هماهنگی با رنگ تم، چیدمان واکنش‌گرا، نمایش مرحله‌ای اجزا و ورود نرم نام سازنده؛ زمان نمایش هم برای دیده‌شدن طراحی تنظیم شده است.',
+        'پیام‌های خوشامدگویی متنوع‌تر و طبیعی‌تر شده‌اند؛ لحن عمومی بازیگوش‌تر است و شخصی‌سازی بر اساس نام کاربر با پیام‌های جداگانه انجام می‌شود.',
+        'دریافت خودکار و بررسی دستی به‌روزرسانی‌ها مطمئن‌تر شده‌اند؛ راه‌اندازی اولیه هم فقط برای نصب‌های تازه نمایش داده می‌شود و کاربران فعلی مستقیم وارد برنامه می‌شوند.'
+    ],
     '5.4.24': [
         'بازتنظیم رنگ‌های پوستهٔ Swanrise برای تفکیک واضح‌تر قرمز و زرد و حذف ته‌رنگ نارنجی.',
         'هماهنگی دوبارهٔ طیف قرمز و زرد در نشانگرها و نور محیطی صفحهٔ بارگذاری.'

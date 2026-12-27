@@ -453,10 +453,12 @@ function testDeploymentWiring() {
     assert(welcome.includes('if(fresh){') && welcome.includes('Existing installations skip onboarding and go straight to the app.') &&
         welcome.includes('open(true,false)'),
         'existing installations must bypass first-run setup and its invitation entirely');
-    const currentChangelog = script.slice(script.indexOf("'5.4.24': ["), script.indexOf("'5.4.23': ["));
-    assert(currentChangelog.includes('Swanrise') && currentChangelog.includes('قرمز') &&
-        currentChangelog.includes('زرد') && currentChangelog.includes('نارنجی'),
-        'the current release note must summarize the recent theme, greeting, loading-screen and update improvements');
+    const currentChangelog = script.slice(script.indexOf("'5.4.25': ["), script.indexOf("'5.4.24': ["));
+    assert(currentChangelog.includes('Bou Bou') && currentChangelog.includes('Swanrise') &&
+        currentChangelog.includes('قرمز') && currentChangelog.includes('زرد') &&
+        currentChangelog.includes('صفحهٔ بارگذاری') && currentChangelog.includes('خوشامدگویی') &&
+        currentChangelog.includes('به‌روزرسانی‌ها') && currentChangelog.includes('نصب‌های تازه'),
+        'the current release note must summarize both new themes, the loading redesign, greeting refresh, update reliability and setup changes');
     assert(welcome.includes("['boubou','swanrise'].includes(n.dataset.theme)") &&
         welcome.includes('fm-setup-new-tag') && welcomeCss.includes('.fm-setup-new-tag') &&
         index.includes('data-theme="swanrise"') && script.includes("'--secondary':        '#facc15'") &&
