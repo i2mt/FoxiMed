@@ -19,11 +19,14 @@
 // manifest.json, service-worker.js's CACHE_NAME) on every release, and add
 // a matching entry to CHANGELOG. Keep entries short — 2-4 real bullet
 // points people would actually notice, not an engineering changelog.
-const APP_VERSION = '5.4.15';
+const APP_VERSION = '5.4.16';
 // Increment this revision whenever a meaningful release note is added.
-const RELEASE_NOTES_REVISION = '5.4.15-greeting-typo-fix';
+const RELEASE_NOTES_REVISION = '5.4.16-loading-credit-drop';
 
 const CHANGELOG = {
+    '5.4.16': [
+        'افزودن ورود نرم و سینمایی نام سازنده در صفحهٔ بارگذاری'
+    ],
     '5.4.15': [
         'اصلاح یک اشتباه تایپی در یکی از پیام‌های خوشامدگویی اختصاصی'
     ],
