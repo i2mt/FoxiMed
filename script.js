@@ -522,8 +522,8 @@ const AppState = {
         forest:  { light: 'linear-gradient(145deg, #22c55e 0%, #14b8a6 100%)', dark: 'linear-gradient(145deg, #14532d 0%, #115e59 100%)' },
         boubou:  { light: 'linear-gradient(145deg, #9d174d 0%, #6b21a8 100%)', dark: 'linear-gradient(145deg, #190d2b 0%, #321044 100%)' },
         swanrise: {
-            light: 'radial-gradient(ellipse at 78% 24%, rgba(244,196,48,.40), transparent 42%), radial-gradient(ellipse at 14% 82%, rgba(153,27,27,.28), transparent 43%), linear-gradient(145deg,#fffdf4 0%,#fffaf0 55%,#fffdf5 100%)',
-            dark: 'radial-gradient(ellipse at 78% 24%, rgba(244,196,48,.32), transparent 42%), radial-gradient(ellipse at 14% 82%, rgba(127,29,29,.40), transparent 43%), linear-gradient(145deg,#190f12 0%,#241315 55%,#171014 100%)'
+            light: 'radial-gradient(ellipse at 82% 18%, rgba(250,204,21,.30), transparent 44%), radial-gradient(ellipse at 12% 84%, rgba(225,29,46,.18), transparent 46%), linear-gradient(145deg,#fffdf8 0%,#fffaf2 52%,#fffdf7 100%)',
+            dark: 'radial-gradient(ellipse at 82% 18%, rgba(250,204,21,.22), transparent 44%), radial-gradient(ellipse at 12% 84%, rgba(239,68,68,.24), transparent 46%), linear-gradient(145deg,#140f10 0%,#201516 52%,#171112 100%)'
         }
     };
 
@@ -3996,18 +3996,18 @@ const THEMES = {
     },
     swanrise: {
         light: {
-            '--primary':          '#991b1b',
-            '--primary-dark':     '#7f1d1d',
-            '--primary-light':    'rgba(153,27,27,0.12)',
-            '--gradient-primary': 'linear-gradient(110deg,#7f1d1d 0%,#991b1b 47%,#f4c542 53%,#f4c542 100%)',
-            '--secondary':        '#f4c542',
+            '--primary':          '#e11d2e',
+            '--primary-dark':     '#b91c1c',
+            '--primary-light':    'rgba(225,29,46,0.10)',
+            '--gradient-primary': 'linear-gradient(135deg,#dc2626 0%,#ef4444 34%,#f59e0b 68%,#facc15 100%)',
+            '--secondary':        '#facc15',
         },
         dark: {
-            '--primary':          '#dc2626',
-            '--primary-dark':     '#b91c1c',
-            '--primary-light':    'rgba(220,38,38,0.18)',
-            '--gradient-primary': 'linear-gradient(110deg,#7f1d1d 0%,#991b1b 47%,#f4c542 53%,#f4c542 100%)',
-            '--secondary':        '#f4c542',
+            '--primary':          '#f04444',
+            '--primary-dark':     '#dc2626',
+            '--primary-light':    'rgba(240,68,68,0.17)',
+            '--gradient-primary': 'linear-gradient(135deg,#ef4444 0%,#f87171 34%,#fbbf24 72%,#fde047 100%)',
+            '--secondary':        '#fde047',
         }
     }
 };
@@ -4034,19 +4034,19 @@ function applyTheme(themeName) {
         '--border':'#f0d4f5',
         '--border-light':'#fae8ff'
     }) : themeName === 'swanrise' ? (isDark ? {
-        '--bg-primary':'#1c1112',
-        '--bg-secondary':'#291719',
-        '--surface':'#321d1d',
-        '--surface-elevated':'#412526',
-        '--border':'#633737',
-        '--border-light':'#4a2b2c'
+        '--bg-primary':'#171112',
+        '--bg-secondary':'#211617',
+        '--surface':'#291b1c',
+        '--surface-elevated':'#352122',
+        '--border':'#563033',
+        '--border-light':'#42272a'
     } : {
-        '--bg-primary':'#fffaf0',
-        '--bg-secondary':'#fff1dc',
-        '--surface':'#fffdf8',
-        '--surface-elevated':'#fff7e8',
-        '--border':'#f1dfc2',
-        '--border-light':'#f8ecd8'
+        '--bg-primary':'#fffdf8',
+        '--bg-secondary':'#fff9ec',
+        '--surface':'#ffffff',
+        '--surface-elevated':'#fffdf5',
+        '--border':'#f1dfb0',
+        '--border-light':'#f8edcf'
     }) : null;
     const themedSurfaceKeys=['--bg-primary','--bg-secondary','--surface','--surface-elevated','--border','--border-light'];
     themedSurfaceKeys.forEach(k => {
@@ -4060,7 +4060,7 @@ function applyTheme(themeName) {
         Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
     }
     const headingColors = {default:'#93c5fd',fox:'#fdba74',ocean:'#7dd3fc',rose:'#fda4af',forest:'#86efac',dreamfire:'#f9a8d4',boubou:'#f5d0fe',swanrise:'#fca5a5'};
-    const lightHeadings={default:'#4338ca',fox:'#9a3412',ocean:'#075985',rose:'#9f1239',forest:'#166534',dreamfire:'#881337',boubou:'#86198f',swanrise:'#7f1d1d'};
+    const lightHeadings={default:'#4338ca',fox:'#9a3412',ocean:'#075985',rose:'#9f1239',forest:'#166534',dreamfire:'#881337',boubou:'#86198f',swanrise:'#b91c1c'};
     root.style.setProperty('--heading-color',isDark && isHedo ? 'var(--primary)' : isDark ? (headingColors[themeName] || headingColors.default) : (lightHeadings[themeName] || lightHeadings.default));
     const meta = document.getElementById('themeColorMeta');
     if (meta) meta.content = isDark ? '#1f2937' : '#ffffff';
