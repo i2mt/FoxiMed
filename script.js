@@ -19,11 +19,20 @@
 // manifest.json, service-worker.js's CACHE_NAME) on every release, and add
 // a matching entry to CHANGELOG. Keep entries short — 2-4 real bullet
 // points people would actually notice, not an engineering changelog.
-const APP_VERSION = '5.4.26';
+const APP_VERSION = '5.4.27';
 // Increment this revision whenever a meaningful release note is added.
-const RELEASE_NOTES_REVISION = '5.4.26-swanrise-yellow-red';
+const RELEASE_NOTES_REVISION = '5.4.27-swanrise-gold-and-two-day-roundup';
 
 const CHANGELOG = {
+    '5.4.27': [
+        'پوستهٔ Swanrise با ترکیب مشخص‌تر زرشکیِ تیره و طلاییِ گرم بازطراحی شد؛ رگه‌های ملایم کهربایی هم در نور محیطی باقی مانده‌اند. این ترکیب در حالت روشن و تاریک هماهنگ شده است.',
+        'پوستهٔ نئونی Bou Bou با صورتی، بنفش و زرد به مجموعهٔ ظاهر اضافه شد و برای هر دو حالت روشن و تاریک، رنگ‌بندی و سطح‌های هماهنگ دارد.',
+        'صفحهٔ آغازین و بارگذاری بازطراحی شد: هویت بصری تازه، پس‌زمینهٔ هماهنگ با پوسته، چیدمان واکنش‌گرا برای اندازه‌ها و جهت‌های مختلف صفحه، و نمایش مرحله‌ای اجزا؛ بدون تغییر در روند راه‌اندازی برنامه.',
+        'پیام‌های خوشامدگویی تنوع و لحن طبیعی‌تری گرفتند؛ پیام‌های عمومی بازیگوش‌تر شدند و پیام‌های اختصاصی نام‌ها با متن‌های جداگانه و تعریف‌های ظریف حفظ شدند.',
+        'راه‌اندازی اولیه بهبود یافت: نام واردشده زودتر ذخیره می‌شود، نمایش پیام و اعتبار سازنده در صفحهٔ شروع اصلاح شده و کاربران فعلی دیگر با راه‌اندازی اولیه روبه‌رو نمی‌شوند.',
+        'بررسی دستی و دریافت خودکار نسخهٔ جدید قابل‌اعتمادتر شد؛ از جمله اصلاح رقابت هنگام بررسی به‌روزرسانی و هماهنگ‌سازی نسخهٔ فایل‌ها، کش و اعلان به‌روزرسانی.',
+        'چند اصلاح تکمیلی در متن پیام‌ها، اندازه و جای‌گذاری نشان روباه و زمان نمایش صفحهٔ بارگذاری انجام شد.'
+    ],
     '5.4.26': [
         'پوستهٔ Swanrise اصلاح شد: زردِ روشن و خالص در کنار قرمزِ واضح، با جدایی رنگی بیشتر و بدون حس نارنجی؛ در حالت روشن و تاریک.',
         'مرور تغییرات دو روز اخیر: پوسته‌های Bou Bou و Swanrise، بازطراحی واکنش‌گرای صفحهٔ بارگذاری و هماهنگی آن با تم‌ها.',
@@ -513,8 +522,8 @@ const AppState = {
         forest:  { light: 'linear-gradient(145deg, #22c55e 0%, #14b8a6 100%)', dark: 'linear-gradient(145deg, #14532d 0%, #115e59 100%)' },
         boubou:  { light: 'linear-gradient(145deg, #9d174d 0%, #6b21a8 100%)', dark: 'linear-gradient(145deg, #190d2b 0%, #321044 100%)' },
         swanrise: {
-            light: 'radial-gradient(ellipse at 78% 24%, rgba(255,223,0,.42), transparent 42%), radial-gradient(ellipse at 14% 82%, rgba(220,38,38,.24), transparent 43%), linear-gradient(145deg,#fffdf4 0%,#fffaf0 55%,#fffdf5 100%)',
-            dark: 'radial-gradient(ellipse at 78% 24%, rgba(255,223,0,.34), transparent 42%), radial-gradient(ellipse at 14% 82%, rgba(220,38,38,.32), transparent 43%), linear-gradient(145deg,#190f12 0%,#241315 55%,#171014 100%)'
+            light: 'radial-gradient(ellipse at 78% 24%, rgba(244,196,48,.40), transparent 42%), radial-gradient(ellipse at 14% 82%, rgba(153,27,27,.28), transparent 43%), linear-gradient(145deg,#fffdf4 0%,#fffaf0 55%,#fffdf5 100%)',
+            dark: 'radial-gradient(ellipse at 78% 24%, rgba(244,196,48,.32), transparent 42%), radial-gradient(ellipse at 14% 82%, rgba(127,29,29,.40), transparent 43%), linear-gradient(145deg,#190f12 0%,#241315 55%,#171014 100%)'
         }
     };
 
@@ -3987,18 +3996,18 @@ const THEMES = {
     },
     swanrise: {
         light: {
-            '--primary':          '#dc2626',
-            '--primary-dark':     '#b91c1c',
-            '--primary-light':    'rgba(220,38,38,0.10)',
-            '--gradient-primary': 'linear-gradient(110deg,#dc2626 0%,#dc2626 49%,#ffdf00 51%,#ffdf00 100%)',
-            '--secondary':        '#ffdf00',
+            '--primary':          '#991b1b',
+            '--primary-dark':     '#7f1d1d',
+            '--primary-light':    'rgba(153,27,27,0.12)',
+            '--gradient-primary': 'linear-gradient(110deg,#7f1d1d 0%,#991b1b 47%,#f4c542 53%,#f4c542 100%)',
+            '--secondary':        '#f4c542',
         },
         dark: {
-            '--primary':          '#f87171',
-            '--primary-dark':     '#ef4444',
-            '--primary-light':    'rgba(248,113,113,0.16)',
-            '--gradient-primary': 'linear-gradient(110deg,#ef4444 0%,#ef4444 49%,#ffdf00 51%,#ffdf00 100%)',
-            '--secondary':        '#ffdf00',
+            '--primary':          '#dc2626',
+            '--primary-dark':     '#b91c1c',
+            '--primary-light':    'rgba(220,38,38,0.18)',
+            '--gradient-primary': 'linear-gradient(110deg,#7f1d1d 0%,#991b1b 47%,#f4c542 53%,#f4c542 100%)',
+            '--secondary':        '#f4c542',
         }
     }
 };
@@ -4050,8 +4059,8 @@ function applyTheme(themeName) {
     } else {
         Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
     }
-    const headingColors = {default:'#93c5fd',fox:'#fdba74',ocean:'#7dd3fc',rose:'#fda4af',forest:'#86efac',dreamfire:'#f9a8d4',boubou:'#f5d0fe',swanrise:'#fecaca'};
-    const lightHeadings={default:'#4338ca',fox:'#9a3412',ocean:'#075985',rose:'#9f1239',forest:'#166534',dreamfire:'#881337',boubou:'#86198f',swanrise:'#991b1b'};
+    const headingColors = {default:'#93c5fd',fox:'#fdba74',ocean:'#7dd3fc',rose:'#fda4af',forest:'#86efac',dreamfire:'#f9a8d4',boubou:'#f5d0fe',swanrise:'#fca5a5'};
+    const lightHeadings={default:'#4338ca',fox:'#9a3412',ocean:'#075985',rose:'#9f1239',forest:'#166534',dreamfire:'#881337',boubou:'#86198f',swanrise:'#7f1d1d'};
     root.style.setProperty('--heading-color',isDark && isHedo ? 'var(--primary)' : isDark ? (headingColors[themeName] || headingColors.default) : (lightHeadings[themeName] || lightHeadings.default));
     const meta = document.getElementById('themeColorMeta');
     if (meta) meta.content = isDark ? '#1f2937' : '#ffffff';
