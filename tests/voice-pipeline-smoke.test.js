@@ -496,6 +496,11 @@ function testDeploymentWiring() {
     const loadingMarkup = index.slice(index.indexOf('<!-- Loading Screen -->'), index.indexOf('<!-- Header -->'));
     assert(script.includes('const MIN_LOADING_SCREEN_MS = 4200') && script.includes('MIN_LOADING_SCREEN_MS - (performance.now() - foxPaintedAt)'),
         'the redesigned loading screen must remain visible for at least 4.2 seconds without delaying initialization');
+    assert(read('style.css').includes('background: transparent;') &&
+        read('style.css').includes('animation: loadingBrandEnter') &&
+        read('style.css').includes('animation: loadingDetailsEnter') &&
+        read('style.css').includes('loadingBarSheen'),
+        'loading screen must use the open premium composition and staggered brand/progress entrances');
     assert(loadingMarkup.includes('دستیار بالینی هوشمند پرستاران') && !/ICU/i.test(loadingMarkup),
         'loading screen must preserve the current all-nursing tagline without ICU-specific wording');
     assert(voiceAssistantCss.includes('order: 20') && voiceAssistantCss.includes('bottom: calc(100% + 6px)') &&
