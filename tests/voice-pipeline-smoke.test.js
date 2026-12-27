@@ -449,7 +449,10 @@ function testDeploymentWiring() {
         'users who saw the brief 5.2 maintenance note must receive the restored major changelog once');
     assert(script.includes("window.addEventListener('foximed:setup-closed', showWhatsNewAfterSetup, { once: true })") &&
         !welcome.includes('setLastSeenVersion(RELEASE_NOTES_REVISION)'),
-        'the setup invitation must not consume the release note; existing users must see it after setup closes');
+        'the setup invitation must not consume the release note; new users can see it after setup closes');
+    assert(welcome.includes('if(fresh){') && welcome.includes('Existing installations skip onboarding and go straight to the app.') &&
+        welcome.includes('open(true,false)'),
+        'existing installations must bypass first-run setup and its invitation entirely');
     const currentChangelog = script.slice(script.indexOf("'5.4.21': ["), script.indexOf("'5.4.20': ["));
     assert(currentChangelog.includes('Bou Bou') && currentChangelog.includes('تنظیمات') &&
         currentChangelog.includes('خوشامدگویی') && currentChangelog.includes('صفحهٔ بارگذاری') &&

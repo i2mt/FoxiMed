@@ -294,11 +294,12 @@
     setupTips();
     const previousSetup=read(SETUP_KEY,null);
     const fresh=previousSetup?.status==='install-pending'||(!previousSetup&&!HAS_PRE_V5_INSTALL);
-    if(fresh||!read(INVITE_KEY,null)){
+    if(fresh){
+      // Existing installations skip onboarding and go straight to the app.
       // Keep the handoff to the installed app resumable when it shares browser storage.
       if(fresh&&!previousSetup)write(SETUP_KEY,{status:'install-pending',at:Date.now()});
       pending=true;
-      const ready=()=>{if(!pending)return;if(getComputedStyle($('loadingScreen')).display!=='none'||document.querySelector('.modal.active')||window.FoxiMedOnboarding?.active)return;open(fresh,!fresh)};
+      const ready=()=>{if(!pending)return;if(getComputedStyle($('loadingScreen')).display!=='none'||document.querySelector('.modal.active')||window.FoxiMedOnboarding?.active)return;open(true,false)};
       startupObserver=new MutationObserver(ready);startupObserver.observe(document.body,{attributes:true,subtree:true,attributeFilter:['style','class']});ready();
     }
   }

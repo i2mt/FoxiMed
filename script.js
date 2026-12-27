@@ -19,11 +19,18 @@
 // manifest.json, service-worker.js's CACHE_NAME) on every release, and add
 // a matching entry to CHANGELOG. Keep entries short — 2-4 real bullet
 // points people would actually notice, not an engineering changelog.
-const APP_VERSION = '5.4.21';
+const APP_VERSION = '5.4.22';
 // Increment this revision whenever a meaningful release note is added.
-const RELEASE_NOTES_REVISION = '5.4.21-release-notes-and-boubou-setup';
+const RELEASE_NOTES_REVISION = '5.4.22-release-notes-without-legacy-setup';
 
 const CHANGELOG = {
+    '5.4.22': [
+        'پوستهٔ نئونی «Bou Bou» با رنگ‌های صورتی، بنفش و زرد؛ برای امتحانش از تنظیمات ← ظاهر، رنگ تم را انتخاب کن.',
+        'بازنویسی و تنوع‌بخشی به پیام‌های خوشامدگویی با لحنی طبیعی‌تر و بازیگوش‌تر.',
+        'بازطراحی صفحهٔ بارگذاری با هویت بصری تازه، هماهنگی با تم و حالت روشن و تاریک، و ورود مرحله‌ای اجزای صفحه.',
+        'بهبود تشخیص و دریافت خودکار به‌روزرسانی‌ها و اصلاح بررسی دستی؛ نمایش بهتر وضعیت نصب نسخهٔ جدید.',
+        'دعوت‌نامهٔ راه‌اندازی فقط برای نصب‌های تازه نمایش داده می‌شود؛ کاربران فعلی مستقیم وارد برنامه می‌شوند.'
+    ],
     '5.4.21': [
         'پوستهٔ نئونی «Bou Bou» با رنگ‌های صورتی، بنفش و زرد؛ برای امتحانش از تنظیمات ← ظاهر، رنگ تم را انتخاب کن.',
         'بازنویسی و تنوع‌بخشی به پیام‌های خوشامدگویی با لحنی طبیعی‌تر و بازیگوش‌تر.',
