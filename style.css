@@ -655,64 +655,85 @@ select {
 /* ===============================
    LOADING SCREEN
    =============================== */
+/* ===============================
+   THEMED LOADING EXPERIENCE
+   =============================== */
 .loading-screen {
+    --loading-accent: var(--primary, #667eea);
+    --loading-accent-soft: color-mix(in srgb, var(--loading-accent) 18%, transparent);
+    --loading-track: color-mix(in srgb, var(--text-primary, #172033) 12%, transparent);
     position: fixed;
     inset: 0;
     z-index: 99999;
-    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    padding: env(safe-area-inset-top, 20px) 24px env(safe-area-inset-bottom, 20px);
+    overflow: hidden;
+    isolation: isolate;
+    padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+    color: var(--text-primary, #172033);
+    background:
+        radial-gradient(ellipse at 50% 34%, var(--loading-accent-soft), transparent 48%),
+        radial-gradient(ellipse at 12% 88%, color-mix(in srgb, var(--secondary, #c084fc) 9%, transparent), transparent 42%),
+        var(--bg-primary, #f8fafc);
     transition: opacity 0.5s ease, transform 0.5s ease;
 }
-
-/* Fill below safe-area-inset-bottom with the same dark background */
-.loading-screen::after {
+.loading-screen::before {
     content: '';
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: env(safe-area-inset-bottom, 0px);
-    background: #0f172a;
-    z-index: 100000;
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.24;
+    background:
+        linear-gradient(135deg, transparent 0 70%, var(--loading-accent-soft) 100%),
+        radial-gradient(circle at 50% 42%, transparent 0 28%, color-mix(in srgb, var(--loading-accent) 7%, transparent) 28.2%, transparent 28.7%);
 }
-
+.dark-mode .loading-screen {
+    --loading-track: rgba(255,255,255,0.13);
+    color: #f8fafc;
+    background:
+        radial-gradient(ellipse at 50% 34%, color-mix(in srgb, var(--loading-accent) 19%, transparent), transparent 48%),
+        radial-gradient(ellipse at 12% 88%, color-mix(in srgb, var(--secondary, #c084fc) 10%, transparent), transparent 42%),
+        var(--bg-primary, #0f172a);
+}
+.dark-mode .loading-screen::before { opacity: 0.34; }
 .loading-screen.fade-out {
     opacity: 0;
-    transform: scale(1.04);
+    transform: scale(1.025);
     pointer-events: none;
 }
-
 .loading-content {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    max-width: 320px;
+    max-width: 360px;
     width: 100%;
     text-align: center;
 }
-
 .loading-fox {
     --loading-progress: 0%;
     position: relative;
-    width: min(150px, 42vw, 22vh);
-    height: min(150px, 42vw, 22vh);
+    width: min(150px, 40vw, 22vh);
+    height: min(150px, 40vw, 22vh);
     flex-shrink: 0;
-    margin-bottom: 12px;
-    filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.22));
+    margin-bottom: 8px;
+    filter: drop-shadow(0 14px 28px rgba(0,0,0,0.16));
 }
 .loading-fox::after {
     content: '';
     position: absolute;
-    inset: 16%;
+    inset: 12%;
+    z-index: -1;
     border-radius: 50%;
-    background: rgba(249, 115, 22, 0.2);
-    filter: blur(24px);
-    animation: loadingFoxGlow 2.4s ease-in-out infinite;
+    background: rgba(249,115,22,0.19);
+    box-shadow: 0 0 0 1px var(--loading-accent-soft), 0 0 0 12px color-mix(in srgb, var(--loading-accent) 4%, transparent);
+    filter: blur(20px);
+    animation: loadingFoxGlow 2.8s ease-in-out infinite;
 }
 .loading-fox-base,
 .loading-fox-fill {
@@ -722,133 +743,164 @@ select {
     mask: url('icons/fox-mark-clean-mask.png') center / contain no-repeat;
 }
 .loading-fox-base {
-    background: rgba(255, 255, 255, 0.13);
+    background: color-mix(in srgb, var(--text-primary, #172033) 12%, transparent);
 }
+.dark-mode .loading-fox-base { background: rgba(255,255,255,0.14); }
 .loading-fox-fill {
+    /* Keep the fox's signature orange across every color theme. */
     background: linear-gradient(180deg, #fed7aa 0%, #fb923c 42%, #ea580c 100%);
     clip-path: inset(calc(100% - var(--loading-progress)) 0 0 0);
-    transition: clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    filter: drop-shadow(0 0 12px rgba(251, 146, 60, 0.55));
+    transition: clip-path 0.45s cubic-bezier(0.22,1,0.36,1);
+    filter: drop-shadow(0 0 12px rgba(251,146,60,0.48));
 }
 @keyframes loadingFoxGlow {
-    0%, 100% { opacity: 0.45; transform: scale(0.94); }
-    50% { opacity: 0.85; transform: scale(1.08); }
+    0%,100% { opacity: 0.42; transform: scale(0.96); }
+    50% { opacity: 0.78; transform: scale(1.05); }
 }
-
 .loading-app-name {
-    font-size: 30px;
+    font-size: clamp(28px, 7vw, 34px);
     font-weight: 700;
-    color: rgba(255, 255, 255, 0.96);
-    font-family: 'Roboto', sans-serif;
-    letter-spacing: -0.6px;
+    color: var(--text-primary, #172033);
+    font-family: 'Roboto',sans-serif;
+    letter-spacing: -0.7px;
     line-height: 1;
 }
 .loading-app-name span {
-    color: #fb923c;
+    color: var(--loading-accent);
 }
 .loading-app-name strong {
-    color: rgba(255, 255, 255, 0.96);
+    color: var(--text-primary, #172033);
     font-weight: 500;
 }
-
 .loading-tagline {
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.58);
+    color: var(--text-secondary, #64748b);
     font-family: var(--font-persian);
     direction: rtl;
-    letter-spacing: 0.2px;
+    letter-spacing: 0.1px;
 }
-
+.dark-mode .loading-tagline { color: rgba(226,232,240,0.68); }
 .loading-bar-wrap {
     width: 100%;
-    max-width: 210px;
-    height: 2px;
-    background: rgba(255, 255, 255, 0.12);
+    max-width: 230px;
+    height: 3px;
+    background: var(--loading-track);
     border-radius: 99px;
     overflow: hidden;
     margin: 18px 0 4px;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--loading-accent) 7%, transparent);
 }
-
 .loading-bar {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #ea580c, #fdba74);
-    border-radius: 99px;
-    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--gradient-primary, linear-gradient(90deg,#667eea,#764ba2));
+    border-radius: inherit;
+    box-shadow: 0 0 12px var(--loading-accent-soft);
+    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
 }
-
 .loading-status {
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--text-secondary, #64748b);
     font-family: var(--font-persian);
     direction: rtl;
-    min-height: 16px;
+    min-height: 18px;
 }
-
+.dark-mode .loading-status { color: rgba(226,232,240,0.66); }
 .loading-meta {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-top: 20px;
-    color: rgba(255, 255, 255, 0.38);
-    font: 500 10px/1.4 var(--font-persian);
+    color: var(--text-secondary, #64748b);
+    font: 500 10px/1.5 var(--font-persian);
     direction: rtl;
+    opacity: 0.76;
 }
 .loading-meta-dot {
-    width: 3px;
-    height: 3px;
+    width: 4px;
+    height: 4px;
+    flex: 0 0 4px;
     border-radius: 50%;
-    background: #fb923c;
-    box-shadow: 0 0 8px rgba(251, 146, 60, 0.75);
+    background: var(--loading-accent);
+    box-shadow: 0 0 8px var(--loading-accent-soft);
 }
-
 .loading-credit {
     display: flex;
     align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
     gap: 6px;
     margin-top: 4px;
     font-size: 10px;
-    color: rgba(255, 255, 255, 0.24);
-    font-family: 'Roboto', sans-serif;
+    color: var(--text-secondary, #64748b);
+    font-family: 'Roboto',sans-serif;
     direction: ltr;
+    opacity: 0.72;
 }
-
 .loading-credit strong {
-    color: rgba(255, 255, 255, 0.42);
+    color: var(--loading-accent);
     font-weight: 600;
     letter-spacing: 0.3px;
     opacity: 0;
     transform: translateY(-18px);
-    animation: loadingCreditDrop 620ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+    animation: loadingCreditDrop 620ms cubic-bezier(0.22,1,0.36,1) 280ms both;
 }
-
 @keyframes loadingCreditDrop {
-    from {
-        opacity: 0;
-        transform: translateY(-18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(-18px); }
+    to { opacity: 1; transform: translateY(0); }
 }
-
+@media (max-height: 720px) {
+    .loading-content { gap: 7px; }
+    .loading-fox { margin-bottom: 2px; }
+    .loading-bar-wrap { margin-top: 12px; }
+    .loading-meta { margin-top: 12px; }
+}
+@media (max-width: 360px) {
+    .loading-screen { padding-inline: 18px; }
+    .loading-content { gap: 8px; }
+    .loading-fox { width: min(126px, 36vw, 20vh); height: min(126px, 36vw, 20vh); }
+    .loading-meta { font-size: 9px; gap: 6px; }
+    .loading-credit { font-size: 9px; }
+}
+@media (min-width: 700px) and (min-height: 700px) {
+    .loading-content { max-width: 400px; gap: 12px; }
+    .loading-fox { width: min(176px, 22vh); height: min(176px, 22vh); }
+}
+@media (max-height: 620px) and (min-width: 480px) {
+    .loading-content {
+        display: grid;
+        grid-template-columns: minmax(0,0.9fr) minmax(0,1.1fr);
+        grid-template-rows: auto auto auto auto auto auto;
+        align-items: center;
+        column-gap: clamp(18px,4vw,34px);
+        row-gap: 7px;
+        max-width: 620px;
+        text-align: start;
+    }
+    .loading-fox {
+        grid-column: 1;
+        grid-row: 1 / 7;
+        justify-self: center;
+        align-self: center;
+        width: min(190px,28vw,48vh);
+        height: min(190px,28vw,48vh);
+        margin: 0;
+    }
+    .loading-content > :not(.loading-fox) { grid-column: 2; justify-self: stretch; }
+    .loading-app-name, .loading-tagline { text-align: start; }
+    .loading-meta, .loading-credit { justify-content: flex-start; }
+    .loading-bar-wrap { max-width: none; margin-top: 8px; }
+    .loading-meta { margin-top: 8px; }
+}
 @media (prefers-reduced-motion: reduce) {
     .loading-fox::after { animation: none; }
     .loading-fox-fill { transition-duration: 0.01ms; }
-    .loading-credit strong {
-        animation: none;
-        opacity: 1;
-        transform: none;
-    }
+    .loading-credit strong { animation: none; opacity: 1; transform: none; }
 }
-
-body.low-power-mode .loading-credit strong {
-    animation: none;
-    opacity: 1;
-    transform: none;
-}
+body.low-power-mode .loading-fox::after { animation: none; }
+body.low-power-mode .loading-credit strong { animation: none; opacity: 1; transform: none; }
 
 /* ===============================
    APP LAYOUT
