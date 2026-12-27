@@ -19,11 +19,14 @@
 // manifest.json, service-worker.js's CACHE_NAME) on every release, and add
 // a matching entry to CHANGELOG. Keep entries short — 2-4 real bullet
 // points people would actually notice, not an engineering changelog.
-const APP_VERSION = '5.4.18';
+const APP_VERSION = '5.4.19';
 // Increment this revision whenever a meaningful release note is added.
-const RELEASE_NOTES_REVISION = '5.4.18-loading-screen-signature-redesign';
+const RELEASE_NOTES_REVISION = '5.4.19-loading-screen-display-time'
 
 const CHANGELOG = {
+    '5.4.19': [
+        'افزایش زمان نمایش صفحهٔ بارگذاری به حداقل ۴٫۲ ثانیه برای دیده‌شدن بهتر جزئیات طراحی جدید'
+    ],
     '5.4.18': [
         'بازطراحی چشمگیر صفحهٔ بارگذاری با هویت بصری تازه، پنل شیشه‌ای و نشانگر وضعیت زنده',
         'افزودن حلقهٔ متحرک دور نشان روباه و چیدمان تازه برای نمایشگرهای کوچک و عریض'
@@ -495,7 +498,8 @@ const AppState = {
     window.hideLoadingScreen = function() {
         if(!window.FoxiMedAppReady){const status=document.getElementById('loadingStatus');if(status)status.textContent='راه‌اندازی کامل نشد. صفحه را بازخوانی کنید؛ اگر مشکل ادامه داشت، داده‌ها را پیش از پاک‌سازی پشتیبان بگیرید.';return;}
         if(finishing)return;finishing=true;
-        const wait=Math.max(700,2200-(performance.now()-foxPaintedAt));
+        const MIN_LOADING_SCREEN_MS = 4200;
+        const wait = Math.max(0, MIN_LOADING_SCREEN_MS - (performance.now() - foxPaintedAt));
         loadingProgress(100,'آماده است');
         setTimeout(finishHide,wait);
     };
