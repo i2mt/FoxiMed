@@ -465,7 +465,7 @@ function testDeploymentWiring() {
         script.includes("'--primary':          '#b91c1c'") &&
         script.includes("'--primary':          '#ef4444'") &&
         script.includes('rgba(234,179,8,.25)') &&
-        script.includes('linear-gradient(115deg in oklab,#6f1020 0%,#8f1523 24%,#b91c1c 48%,#dc2626 62%,#eab308 86%,#facc15 100%)') &&
+        script.includes('linear-gradient(112deg in oklab,#70111f 0%,#991b1b 26%,#c81e1e 48%,#ef4444 64%,#facc15 82%,#fde047 100%)') &&
         !script.includes('#f59e0b 68%,#facc15 100%'),
         'Swanrise must use distinct red and yellow accents across Settings, setup, and loading screen');
     assert(index.includes('welcome.js?v=3') && index.includes('welcome.css?v=3') &&
