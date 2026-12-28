@@ -2033,8 +2033,15 @@ body.low-power-mode .tab-item.active { animation: none; }
 /* Clearer clinical instruction hierarchy */
 .guide-section {
     position: relative;
-    overflow: hidden;
+    overflow: visible;
     box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+/* Keep clinical result panels at their natural height in the scrollable flex column. */
+.guide-section,
+.warnings-section,
+.compatibility-section {
+    flex-shrink: 0;
 }
 
 .guide-header {
