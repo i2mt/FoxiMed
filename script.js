@@ -3999,14 +3999,14 @@ const THEMES = {
             '--primary':          '#b91c1c',
             '--primary-dark':     '#7f1d1d',
             '--primary-light':    'rgba(185,28,28,0.11)',
-            '--gradient-primary': 'linear-gradient(115deg in oklab,#6f1020 0%,#8f1523 24%,#b91c1c 48%,#dc2626 62%,#eab308 86%,#facc15 100%)',
+            '--gradient-primary': 'linear-gradient(112deg in oklab,#70111f 0%,#991b1b 26%,#c81e1e 48%,#ef4444 64%,#facc15 82%,#fde047 100%)',
             '--secondary':        '#eab308',
         },
         dark: {
             '--primary':          '#ef4444',
             '--primary-dark':     '#dc2626',
             '--primary-light':    'rgba(239,68,68,0.17)',
-            '--gradient-primary': 'linear-gradient(115deg in oklab,#7f1d1d 0%,#991b1b 24%,#dc2626 48%,#ef4444 62%,#facc15 86%,#fde047 100%)',
+            '--gradient-primary': 'linear-gradient(112deg in oklab,#7f1d1d 0%,#991b1b 25%,#dc2626 48%,#f04444 64%,#facc15 82%,#fef08a 100%)',
             '--secondary':        '#fde047',
         }
     }

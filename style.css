@@ -10420,22 +10420,24 @@ input[style*="display:none"] {
 input[data-numeric="true"] { direction:ltr; text-align:center; unicode-bidi:isolate; font-family:var(--font-latin); }
 
 
-/* Swanrise-only selection treatment: keep active controls solid burgundy,
-   with a restrained gold edge instead of repeating the full gradient. */
+/* Swanrise-only selection treatment: restore the signature red-to-yellow
+   gradient, with a restrained burgundy shadow and a soft top highlight. */
 body[data-color-theme="swanrise"] .method-btn-compact.active,
 body[data-color-theme="swanrise"] .volume-preset-btn.active,
 body[data-color-theme="swanrise"] .ampoule-type-btn.active,
-body[data-color-theme="swanrise"] .tab-item.active {
-    background: var(--primary) !important;
-    border-color: var(--secondary) !important;
-    box-shadow: inset 0 -2px 0 var(--secondary),
-                0 3px 10px rgba(127, 29, 29, 0.16) !important;
+body[data-color-theme="swanrise"] .tab-item.active,
+body[data-color-theme="swanrise"] .tab-item-modern.active {
+    background: var(--gradient-primary) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 5px 14px rgba(127, 29, 29, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
     color: #fff !important;
 }
 body[data-color-theme="swanrise"] .method-btn-compact.active i,
 body[data-color-theme="swanrise"] .method-btn-compact.active span,
 body[data-color-theme="swanrise"] .volume-preset-btn.active *,
 body[data-color-theme="swanrise"] .ampoule-type-btn.active *,
-body[data-color-theme="swanrise"] .tab-item.active * {
+body[data-color-theme="swanrise"] .tab-item.active *,
+body[data-color-theme="swanrise"] .tab-item-modern.active * {
     color: #fff !important;
 }
