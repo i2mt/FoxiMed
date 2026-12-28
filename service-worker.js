@@ -2,7 +2,7 @@
 // App shell is network-first. Rizeh VAD + offline-ASR .data/.wasm use a
 // stable cache-first model cache independent of ordinary app revisions.
 
-const CACHE_NAME = 'FoxiMed_v5.4.27_swanrise_burgundy_to_gold_4';
+const CACHE_NAME = 'FoxiMed_v5.4.27_swanrise_burgundy_to_gold_5';
 // Include the pinned model revision. The previous deployment accidentally
 // stored Koochik bytes under a Rizeh-named cache, so reusing that namespace
 // would keep serving the wrong 127 MB .data file after this release.
@@ -11,7 +11,7 @@ const MODEL_CACHE_NAME = 'FoxiMed_Model_Rizeh_v1_nonstreaming_int8_f2b9251_vad_s
 const urlsToCache = [
     './',
     './index.html',
-    './style.css?v=64',
+    './style.css?v=65',
     './burns.css?v=2',
     './voice-assistant.css?v=43',
     './calculation-core.js?v=36',
